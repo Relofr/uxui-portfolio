@@ -18,24 +18,27 @@
                         <li>Design system</li>
                         <li>B2B SaaS / UCaaS</li>
                     </ul>
-                    <span class="text-card-link">Read case study <fa icon="arrow-right" /></span>
+                    <!-- Same button as the image cards below -->
+                    <Button class="text-card-button" text="Read case study" icon="headset" size="lg" isPrimary />
                 </router-link>
             </div>
 
             <div class="box featured">
-                <Card title="Pinpoint" text="Product design, content design &amp; front-end · Solo · Live daily word game" :src="heroPinpoint" route="pinpoint" button buttonText="Read case study" icon="location-crosshairs" :alt="`pinpoint word game with unlocked clues and temperature-sorted guesses`"/>
+                <Card title="Pinpoint" text="Product design, content design &amp; front-end · Solo · Live daily word game" :src="heroPinpoint" route="pinpoint" :tags="['Interaction design','Content design','User testing','Product analytics']" button buttonText="Read case study" :alt="`pinpoint word game with unlocked clues and temperature-sorted guesses`">
+                    <template #icon><PinpointIcon /></template>
+                </Card>
             </div>
 
             <div class="box featured">
-                <Card title="Dota Lore + Match Scout" text="Product design &amp; front-end · Solo · Live at dotalore.com" :src="heroDota" route="dota-analytics" button buttonText="Read case study" icon="chart-line" :alt="`match scout summary screen`"/>
+                <Card title="Dota Lore + Match Scout" text="Product design &amp; front-end · Solo · Live at dotalore.com" :src="heroDota" route="dota-analytics" :tags="['Data visualization','Analytics UX','API integration','Vue 3']" button buttonText="Read case study" icon="chart-line" :alt="`match scout summary screen`"/>
             </div>
 
             <div class="box">
-                <Card title="MegaBattles" text="UX research, UI design &amp; front-end · Team of 3" :src="heroEsports" route="megabattles" button buttonText="Read case study" icon="ghost" :alt="`megabattles tournament website on a desktop monitor`"/>
+                <Card title="MegaBattles" text="UX research, UI design &amp; front-end · Team of 3" :src="heroEsports" route="megabattles" :tags="['UX research','A/B testing','Responsive web','Theming']" button buttonText="Read case study" icon="ghost" :alt="`megabattles tournament website on a desktop monitor`"/>
             </div>
 
             <div class="box">
-                <Card title="Tracy Aviary" text="UX research &amp; redesign · Nonprofit · Team of 3 · In progress" :src="heroTA" route="tracy-aviary" button buttonText="Read case study" icon="crow" :alt="`tracy aviary`"/>
+                <Card title="Tracy Aviary" text="UX research &amp; redesign · Nonprofit · Team of 3 · In progress" :src="heroTA" route="tracy-aviary" :tags="['UX research','Surveys & interviews','Donation flow','Nonprofit']" button buttonText="Read case study" icon="crow" :alt="`tracy aviary`"/>
             </div>
 
             <!-- <div class="box disabled">
@@ -63,6 +66,8 @@
 
 <script>
 import Card from '../components/Card.vue';
+import Button from '../components/Button.vue';
+import PinpointIcon from '../components/PinpointIcon.vue';
 import heroDailyUI from '../assets/images/dailyui/hero-dailyui.webp';
 import heroUSDA from '../assets/images/usda/hero-usda.webp';
 import heroTA from '../assets/images/tracyaviary/hero-ta.webp';
@@ -82,7 +87,7 @@ export default {
             close: "</projects>"
         }
     },
-    components: { Card }
+    components: { Card, Button, PinpointIcon }
 }
 </script>
 
@@ -139,33 +144,8 @@ export default {
     margin: 0;
 }
 
-.text-card-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-
-    li {
-        padding: var(--space-1) var(--space-3);
-        border: 1px solid var(--color-border);
-        border-radius: 999px;
-        font-family: var(--font-heading);
-        font-size: var(--text-xs);
-        font-weight: var(--fw-semibold);
-        color: var(--color-text);
-    }
-}
-
-.text-card-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
+.text-card-button {
     margin-top: var(--space-2);
-    font-family: var(--font-heading);
-    font-size: var(--text-sm);
-    font-weight: var(--fw-semibold);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-accent);
 }
 
 .playground-heading {

@@ -27,7 +27,8 @@ const routes = [
 	{
 		path: '/tracy-aviary',
 		name: 'tracy aviary',
-		component: TracyAviaryView
+		component: TracyAviaryView,
+		meta: { breadcrumb: 'Tracy Aviary' }
 	},
 	{
 		path: '/usda',
@@ -37,22 +38,26 @@ const routes = [
 	{
 		path: '/megabattles',
 		name: 'Esports',
-		component: EsportsView
+		component: EsportsView,
+		meta: { breadcrumb: 'MegaBattles' }
 	},
 	{
 		path: '/alianza',
 		name: 'alianza',
-		component: AlianzaView
+		component: AlianzaView,
+		meta: { breadcrumb: 'Alianza' }
 	},
 	{
 		path: '/pinpoint',
 		name: 'pinpoint',
-		component: PinpointView
+		component: PinpointView,
+		meta: { breadcrumb: 'Pinpoint' }
 	},
 	{
 		path: '/dota-analytics',
 		name: 'dota analytics',
-		component: DotaView
+		component: DotaView,
+		meta: { breadcrumb: 'Dota Lore + Match Scout' }
 	},
 	{
 		path: '/daily-ui',
@@ -80,7 +85,13 @@ const router = createRouter({
     async scrollBehavior(to, from, savedPosition) {
         if (to.path === from.path) return false;
         await waitForPageEnter();
-        return savedPosition || { top: 0 };
+        if (savedPosition) return savedPosition;
+        // Links to a case study section (/pinpoint#analytics) land below the sticky header
+        const target = to.hash && document.getElementById(decodeURIComponent(to.hash.slice(1)));
+        if (target) {
+            return { el: target, top: parseFloat(getComputedStyle(target).scrollMarginTop) || 0 };
+        }
+        return { top: 0 };
     }
 })
 

@@ -150,11 +150,6 @@ html[data-theme="pro"] .button-secondary:hover:not(:disabled) {
   color: var(--color-heading);
 }
 
-html[data-theme="pro"] .text-card-link {
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 /* --------------------------------------------------------------------------
    Cards and surfaces
    -------------------------------------------------------------------------- */

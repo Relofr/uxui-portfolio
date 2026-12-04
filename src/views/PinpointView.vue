@@ -1,651 +1,471 @@
 <template>
-    <div class="page-spacer pinpoint">
-        <Section sectionTitle="Pinpoint: A Daily Word Game About Meaning" :src="heroPinpoint"
-            alt="pinpoint game with three unlocked clues and two guesses sorted by temperature" />
+    <CaseStudyLayout>
+        <div class="page-spacer pinpoint">
+            <Section sectionTitle="Pinpoint: A Word Game About Meaning" :src="heroPinpoint"
+                alt="pinpoint game with three unlocked clues and two guesses sorted by temperature, Legumes hot and Protein cool" />
 
-        <Overview title="Project Overview"
-            about="Pinpoint is a daily word-guessing game where players find a hidden word using up to six progressively revealed clues. Every incorrect guess unlocks another clue and gets temperature feedback showing how closely it relates to the answer."
-            description="Most word games test spelling, letter placement, or vocabulary recall. Pinpoint is about meaning: associations, deduction, and building an answer from incomplete information. The goal was a daily game that's easy to understand but challenging enough to come back to."
-            descriptionTwo="I took it on solo, from the first concept through discovery, content design, interaction and visual design, prototyping, development, user testing, and product analytics."
-            role="Product Designer & Developer" team="Kyle Hatch (solo)"
-            tools="ConceptNet, Datamuse, Google Analytics"
-            problem="Players need to make meaningful guesses with very little information, and a wrong guess usually feels like a wasted turn. I wanted every guess, right or wrong, to move the player closer to the answer."
-            solution="Six progressively revealed clues paired with semantic temperature feedback, in an interface that keeps every clue and guess visible and puts the most useful information first."
-            outcome="Live as a daily game with a 1,000-puzzle preview collection, and gameplay analytics that show how players' guesses relate to each answer, feeding back into clue editing.">
-            <ProjectLinks :links="links" />
-        </Overview>
+            <!-- 01 Project overview -->
+            <section id="overview" class="pp-section pp-section-first" data-section="Overview">
+                <span class="label">01 — Project overview</span>
+                <Overview title="Six clues, one hidden word" navLabel=""
+                    about="Pinpoint is a daily game where you find a hidden word from up to six clues. Every wrong guess unlocks another clue and tells you how close you were, by meaning rather than letters."
+                    description="I designed and built it solo: concept, content design, interaction and visual design, user testing, development, and the analytics I use to improve it after launch. It's live as a daily game with a 1,000-puzzle preview collection in light and dark themes."
+                    role="Product Designer & Developer" team="Kyle Hatch (solo)"
+                    tools="ConceptNet, Datamuse, Google Analytics">
+                    <ProjectLinks :links="links" />
+                </Overview>
+            </section>
 
-        <!-- ============ The problem ============ -->
-        <SectionBreak title="The problem" icon="bullseye" />
+            <!-- 02 The design challenge -->
+            <section id="challenge" class="pp-section" data-section="Design challenge">
+                <header class="pp-head">
+                    <span class="label">02 — The design challenge</span>
+                    <h2 class="primary-heading">Making a wrong guess worth something</h2>
+                    <p class="lead">
+                        Most word games reward spelling or recall. I wanted one where <strong>every guess, right or wrong,
+                        moves you closer to the answer.</strong>
+                    </p>
+                </header>
 
-        <div class="pp-block">
-            <h3 class="secondary-heading">Guessing with limited information</h3>
-            <p>
-                Traditional word games rely on spelling, letter placement, or unrestricted guessing. I wanted to explore
-                something closer to how people actually think: making connections between ideas and building
-                understanding from partial clues.
-            </p>
-            <p>That raised a set of player-centered questions that shaped the whole project:</p>
-            <ul class="pp-question-list">
-                <li v-for="question in challenges" :key="question">{{ question }}</li>
-            </ul>
-        </div>
-
-        <!-- ============ Principles ============ -->
-        <SectionBreak title="Design principles" icon="compass" />
-
-        <div class="pp-block">
-            <p class="pp-intro">
-                I set these principles early and used them to settle decisions throughout the project, from clue
-                writing to layout.
-            </p>
-            <div class="how-i-work">
-                <div v-for="principle in principles" :key="principle.title" class="work-step">
-                    <fa :icon="principle.icon" class="work-step-icon" />
-                    <h3 class="secondary-heading">{{ principle.title }}</h3>
-                    <p>{{ principle.text }}</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ============ Discovery ============ -->
-        <SectionBreak title="Discovery" icon="magnifying-glass" />
-
-        <div class="pp-block">
-            <h3 class="secondary-heading">Finding the core loop</h3>
-            <p>
-                The concept started at the intersection of three ideas: word associations, clues that get more specific
-                over time, and hot-and-cold guessing. Combining them produced a simple loop that every design decision
-                had to support.
-            </p>
-
-            <figure class="pp-diagram" aria-labelledby="loop-caption">
-                <ol class="pp-loop">
-                    <li v-for="(step, index) in loop" :key="step" class="pp-loop-step">
-                        <span class="pp-loop-number">{{ index + 1 }}</span>
-                        <span>{{ step }}</span>
+                <ol class="pp-challenges">
+                    <li v-for="(challenge, index) in challenges" :key="challenge.title">
+                        <span class="pp-challenge-number">{{ index + 1 }}</span>
+                        <h3 class="pp-title">{{ challenge.title }}</h3>
+                        <p>{{ challenge.text }}</p>
                     </li>
                 </ol>
-                <p class="pp-loop-repeat" aria-hidden="true">
-                    <fa icon="rotate-right" /> Steps 2–5 repeat until the puzzle is solved or all six attempts are used
-                </p>
-                <figcaption id="loop-caption" class="pp-caption">The Pinpoint interaction loop</figcaption>
-            </figure>
 
-            <h3 class="secondary-heading pp-subheading">Two sources of information</h3>
-            <p>
-                Pairing progressive clues with semantic feedback gives players two complementary ways to make progress.
-                Clues add new information. Temperature feedback tests the assumptions the player already has.
-            </p>
-            <div class="pp-pair">
-                <div class="pp-card">
-                    <span class="label">Clues</span>
-                    <h4 class="pp-card-title">Add new information</h4>
-                    <p>Each clue narrows the space of possible answers from a new angle.</p>
-                </div>
-                <div class="pp-card">
-                    <span class="label">Temperature</span>
-                    <h4 class="pp-card-title">Test what you already believe</h4>
-                    <p>Feedback on each guess tells players whether their current line of thinking is getting warmer.</p>
-                </div>
-            </div>
-        </div>
+                <figure class="pp-figure">
+                    <ol class="pp-loop">
+                        <li v-for="(step, index) in loop" :key="step">
+                            <span class="pp-loop-number">{{ index + 1 }}</span>{{ step }}
+                        </li>
+                    </ol>
+                    <figcaption class="pp-caption">
+                        The core loop. Clues add new information; temperature feedback tests what the player already believes.
+                    </figcaption>
+                </figure>
+            </section>
 
-        <!-- ============ Content design ============ -->
-        <SectionBreak title="Designing the clues" icon="pen-nib" />
-
-        <div class="pp-block">
-            <h3 class="secondary-heading">What makes a clue useful?</h3>
-            <p>
-                This was the biggest challenge of the project. My early clue-generation experiments produced clues that
-                were technically related to the answer but often unhelpful to a player:
-            </p>
-            <ul class="pp-chips pp-chips-muted">
-                <li v-for="problem in clueProblems" :key="problem">{{ problem }}</li>
-            </ul>
-            <p>
-                The challenge wasn't finding related words. It was working out which relationships give a player
-                something to act on.
-            </p>
-
-            <div class="pp-pair pp-clue-compare">
-                <div class="pp-card pp-card-weak">
-                    <span class="label"><fa icon="xmark" /> Technically related</span>
-                    <p class="pp-clue">Connected to movement</p>
-                    <p>True for a duck, but just as true for thousands of other answers. It gives the player nowhere to go.</p>
-                </div>
-                <div class="pp-card pp-card-strong">
-                    <span class="label"><fa icon="check" /> Meaningful</span>
-                    <p class="pp-clue">Has webbed feet</p>
-                    <p>A recognizable, distinctive feature that immediately narrows the field without giving the answer away.</p>
-                </div>
-            </div>
-            <p class="pp-note">The second clue is an illustrative example of the framework below.</p>
-
-            <h3 class="secondary-heading pp-subheading">A framework for clue quality</h3>
-            <p>Over several iterations, I settled on a framework that every puzzle's six clues have to meet:</p>
-            <ul class="pp-checklist">
-                <li v-for="rule in clueFramework" :key="rule"><fa icon="check" />{{ rule }}</li>
-            </ul>
-
-            <div class="pp-callout">
-                <h4 class="pp-card-title">Why the first clue matters most</h4>
+            <!-- 03 Research & user testing -->
+            <section id="research" class="pp-section" data-section="Research &amp; testing">
+                <header class="pp-head">
+                    <span class="label">03 — Research &amp; user testing</span>
+                    <h2 class="primary-heading">Where the game meets human intuition</h2>
+                    <p class="lead">
+                        I tested Pinpoint with players throughout development, focusing on the moments where the game
+                        might not match <strong>how people naturally think about words.</strong>
+                    </p>
+                </header>
                 <p>
-                    The first clue sets the player's initial mental model. If it's too vague, the first guess is a
-                    shot in the dark and the game feels frustrating. If it's too specific, there's nothing left to
-                    discover. It needs to be meaningful and moderately distinctive, so the first interaction feels
-                    approachable.
+                    My central question was whether a first-time player could get from the first clue to the answer without
+                    help. What I learned fed into clue quality, difficulty, feedback, and layout.
                 </p>
-            </div>
-        </div>
 
-        <div class="pp-block">
-            <h3 class="secondary-heading">Scaling content without losing quality</h3>
-            <p>
-                A daily game needs hundreds of puzzles at a consistent level of quality. I explored automated
-                generation, but judged every step by what it meant for the player.
-            </p>
-
-            <figure class="pp-figure">
-                <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartDatamuse"
-                    alt="stacked bar chart of 20 answers showing accepted, needs review, and rejected candidate clues from a Datamuse experiment">
-                <figcaption class="pp-caption">
-                    Early Datamuse experiment: across 20 answers and 1,457 candidate associations, many answers had more
-                    candidates that needed review than were usable as-is.
-                </figcaption>
-            </figure>
-
-            <p>
-                These experiments also showed that a strong association score didn't guarantee a good clue. For
-                “duck”, the highest-scoring association came from a different meaning of the word, which would have
-                sent players in the wrong direction.
-            </p>
-
-            <figure class="pp-figure">
-                <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartDuck"
-                    alt="grouped bar chart comparing quality and validation scores for duck associations">
-                <figcaption class="pp-caption">
-                    “Dismissed” scored highest on association quality but low once validated in context, likely from
-                    cricket, where a batter out without scoring is out for a “duck”.
-                </figcaption>
-            </figure>
-
-            <p>
-                I moved to ConceptNet for more structured relationships between concepts, and narrowed clue generation
-                to four relationship types that consistently produced useful clues:
-            </p>
-            <div class="pp-relations">
-                <div v-for="relation in relations" :key="relation.name" class="pp-card">
-                    <code class="pp-relation-name">{{ relation.name }}</code>
-                    <p>{{ relation.text }}</p>
+                <div v-if="documentedFindings.length" class="pp-findings">
+                    <article v-for="item in documentedFindings" :key="item.topic" class="pp-finding">
+                        <h3 class="pp-title">{{ item.topic }}</h3>
+                        <ol class="pp-finding-steps">
+                            <li><span class="label">Observation</span>{{ item.finding.observation }}</li>
+                            <li><span class="label">User friction</span>{{ item.finding.friction }}</li>
+                            <li><span class="label">Design decision</span>{{ item.finding.decision }}</li>
+                            <li><span class="label">Outcome</span>{{ item.finding.outcome }}</li>
+                        </ol>
+                    </article>
                 </div>
-            </div>
 
-            <figure class="pp-figure">
-                <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartConceptNet"
-                    alt="log scale bar chart: 678,241 single-word candidates, 25,952 suitable before clue filtering, 698 with at least six valid candidates">
-                <figcaption class="pp-caption">
-                    Final ConceptNet generation run: from 678,241 single-word candidates down to 698 answers with at
-                    least six valid clue candidates.
-                </figcaption>
-            </figure>
+                <table v-if="openTopics.length" class="pp-table">
+                    <thead>
+                        <tr><th scope="col">What I tested</th><th scope="col">Related design work</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in openTopics" :key="item.topic">
+                            <td><strong>{{ item.topic }}</strong><br><span class="text-muted">{{ item.question }}</span></td>
+                            <td>{{ item.related }}</td>
+                        </tr>
+                    </tbody>
+                </table>
 
-            <div class="pp-decisions">
-                <div class="pp-decision">
-                    <span class="label">Decision</span>
-                    <h4 class="pp-card-title">Quality over variety</h4>
-                    <p>
-                        I first required each puzzle to mix relationship types. In practice that forced weaker clues
-                        into puzzles just to satisfy a rule, so I changed the process to prioritize clue quality over
-                        relationship diversity.
+            </section>
+
+            <!-- 04 Designing better clues -->
+            <section id="clues" class="pp-section" data-section="Designing clues">
+                <header class="pp-head">
+                    <span class="label">04 — Designing better clues</span>
+                    <h2 class="primary-heading">Related doesn't always mean useful</h2>
+                    <p class="lead">
+                        <strong>Technically accurate doesn't always mean useful.</strong> My first generated clues were
+                        related to their answers, but not in the way players think.
                     </p>
-                </div>
-                <div class="pp-decision">
-                    <span class="label">Decision</span>
-                    <h4 class="pp-card-title">Familiar answers stay eligible</h4>
-                    <p>
-                        I separated answer discovery from clue availability, so familiar, recognizable words could
-                        still become answers even when the dataset had incomplete information about them.
-                    </p>
-                </div>
-            </div>
+                </header>
 
-            <figure class="pp-figure">
-                <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartEditorial"
-                    alt="bar chart of populated clues per puzzle in a 1,000-puzzle preview: 92 puzzles with 0 clues and 316 with all 6">
-                <figcaption class="pp-caption">
-                    Before editorial review, only 316 of the 1,000 preview puzzles had all six clues populated.
-                </figcaption>
-            </figure>
+                <p>
+                    The first clue matters most because it sets the player's mental model. Too vague and the first guess is
+                    a shot in the dark; too specific and there's nothing left to discover.
+                </p>
 
-            <p>
-                The resulting 1,000-puzzle preview collection went through an AI-assisted editorial pass to improve
-                clarity, grammar, answer variety, and clue quality. Automated generation alone couldn't produce a
-                satisfying experience: editorial judgment and user testing filled the gap.
-            </p>
-
-            <div class="pp-callout pp-callout-accent">
-                <p class="pp-callout-quote">Content quality is part of interaction design.</p>
-                <p>A clue can be technically accurate and still create a poor experience.</p>
-            </div>
-        </div>
-
-        <!-- ============ Interaction design ============ -->
-        <SectionBreak title="Interaction design" icon="hand-pointer" />
-
-        <div class="pp-block">
-            <h3 class="secondary-heading">Progressive disclosure</h3>
-            <p>
-                All six clue positions are visible from the start, with locked clues shown as placeholders. Each
-                incorrect guess unlocks the next one, so players always know how much information is left.
-            </p>
-
-            <div class="pp-two-up">
-                <figure class="pp-figure">
-                    <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameInitial"
-                        alt="pinpoint start state with one unlocked clue, Transparent, and five locked clues">
-                    <figcaption class="pp-caption">Start: one clue unlocked, five locked</figcaption>
-                </figure>
-                <figure class="pp-figure">
-                    <div class="pp-annotated">
-                        <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameInProgress"
-                            alt="pinpoint in progress with three unlocked clues and two guesses, Legumes marked hot and Protein marked cool">
-                        <span v-for="marker in annotations" :key="marker.n" class="pp-marker" aria-hidden="true"
-                            :style="{ left: marker.x + '%', top: marker.y + '%' }">{{ marker.n }}</span>
-                    </div>
-                    <figcaption class="pp-caption">In progress: three clues unlocked after two guesses</figcaption>
-                </figure>
-            </div>
-
-            <ol class="pp-annotation-legend">
-                <li v-for="marker in annotations" :key="marker.n">
-                    <span class="pp-marker pp-marker-inline" aria-hidden="true">{{ marker.n }}</span>
-                    <span><strong>{{ marker.title }}</strong> {{ marker.text }}</span>
-                </li>
-            </ol>
-
-            <h4 class="pp-card-title pp-subheading">Key decisions</h4>
-            <ul class="pp-checklist">
-                <li v-for="decision in disclosureDecisions" :key="decision"><fa icon="check" />{{ decision }}</li>
-            </ul>
-
-            <p>
-                I also explored layouts that emphasized a single active clue. Showing one clue at a time looked cleaner,
-                but it made players remember earlier clues and made it harder to see how clues related to each other.
-            </p>
-            <div class="pp-pair">
-                <div class="pp-card pp-card-weak">
-                    <span class="label">Explored</span>
-                    <h4 class="pp-card-title">One active clue</h4>
-                    <ul class="pp-list">
-                        <li>Earlier clues have to be remembered</li>
-                        <li>Relationships between clues are hidden</li>
-                        <li>Extra navigation between clues</li>
-                    </ul>
-                </div>
-                <div class="pp-card pp-card-strong">
-                    <span class="label">Chosen</span>
-                    <h4 class="pp-card-title">Every unlocked clue visible</h4>
-                    <ul class="pp-list">
-                        <li>All information stays in view</li>
-                        <li>Patterns between clues are easy to spot</li>
-                        <li>A fixed 2 × 3 grid that never shifts</li>
-                    </ul>
-                </div>
-            </div>
-            <p>
-                Keeping everything visible applies recognition over recall: players build a mental model of the answer
-                as the game goes on, without carrying it in their heads.
-            </p>
-        </div>
-
-        <div class="pp-block">
-            <h3 class="secondary-heading">Meaningful feedback</h3>
-            <p>
-                An incorrect guess should tell the player more than “wrong”. Pinpoint rates every guess on one of four
-                temperature levels, based on how semantically related it is to the answer. It describes relatedness,
-                not a probability of being correct.
-            </p>
-
-            <figure class="pp-diagram" aria-labelledby="temp-caption">
-                <div class="pp-product">
-                    <div class="pp-temp-head" aria-hidden="true">
-                        <span>Label</span><span>Dots</span><span>Meaning</span>
-                    </div>
-                    <div v-for="level in temperatures" :key="level.name" class="pp-temp-row"
-                        :style="{ '--t': level.color, '--t-bg': level.bg }">
-                        <span class="pp-pill">{{ level.name }}</span>
-                        <span class="pp-dots" :aria-label="`${level.dots} of 4 dots`">
-                            <span v-for="dot in 4" :key="dot" class="pp-dot" :class="{ on: dot <= level.dots }"></span>
-                        </span>
-                        <span class="pp-temp-meaning">{{ level.meaning }}</span>
-                    </div>
-                </div>
-                <figcaption id="temp-caption" class="pp-caption">The four temperature states, recreated from the live game</figcaption>
-            </figure>
-
-            <p>Each result combines three signals, so feedback never depends on color alone:</p>
-            <div class="pp-signals">
-                <div class="pp-card">
-                    <span class="pp-signal-number">1</span>
-                    <h4 class="pp-card-title">Color</h4>
-                    <p>Fast to scan once players learn the scale.</p>
-                </div>
-                <div class="pp-card">
-                    <span class="pp-signal-number">2</span>
-                    <h4 class="pp-card-title">Label</h4>
-                    <p>Hot, Warm, Cool, or Cold spelled out in words.</p>
-                </div>
-                <div class="pp-card">
-                    <span class="pp-signal-number">3</span>
-                    <h4 class="pp-card-title">Dots</h4>
-                    <p>Four to one active dots show relative closeness at a glance.</p>
-                </div>
-            </div>
-            <p>
-                The same pattern appears in the guess list, the How to Play dialog, and every round, so it becomes a
-                visual language players learn through repetition rather than instruction.
-            </p>
-        </div>
-
-        <div class="pp-block">
-            <h3 class="secondary-heading">Prioritizing relevant information</h3>
-            <p>
-                The guess history is sorted by temperature, not by time. A chronological list is a record of what
-                happened. A sorted list shows what's useful right now: the strongest leads sit at the top.
-            </p>
-
-            <figure class="pp-diagram" aria-labelledby="sort-caption">
-                <div class="pp-pair">
+                <div class="pp-example" aria-label="Illustrative example of a weak and a strong clue for the answer duck">
                     <div>
-                        <span class="label">Chronological</span>
-                        <div class="pp-product pp-guess-list">
-                            <div v-for="guess in guessesChronological" :key="guess.word" class="pp-guess"
-                                :style="{ '--t': guess.level.color, '--t-bg': guess.level.bg }">
-                                <span>{{ guess.word }}</span>
-                                <span class="pp-guess-meta">
-                                    <span class="pp-pill">{{ guess.level.name }}</span>
-                                    <span class="pp-dots">
-                                        <span v-for="dot in 4" :key="dot" class="pp-dot" :class="{ on: dot <= guess.level.dots }"></span>
-                                    </span>
+                        <span class="label pp-label-muted">Technically related</span>
+                        <p class="pp-clue pp-clue-weak">Connected to movement</p>
+                    </div>
+                    <fa icon="arrow-right" class="pp-example-arrow" aria-hidden="true" />
+                    <div>
+                        <span class="label pp-label-good">Useful to a player</span>
+                        <p class="pp-clue">Has webbed feet</p>
+                    </div>
+                    <p class="pp-caption pp-example-caption">
+                        Illustrative example for “duck”: both are true, but only one narrows the field.
+                    </p>
+                </div>
+
+                <table class="pp-table">
+                    <thead>
+                        <tr><th scope="col">What generation produced</th><th scope="col">What players need</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="row in clueRules" :key="row.before">
+                            <td class="text-muted">{{ row.before }}</td>
+                            <td>{{ row.after }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <figure class="pp-figure pp-figure-feature">
+                    <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartDuck"
+                        alt="grouped bar chart comparing quality and validation scores for duck associations; dismissed has the highest quality score but a low validation score">
+                    <figcaption class="pp-insight">
+                        <p><span class="label">Investigating</span>Does a strong association score predict a good clue?</p>
+                        <p><span class="label">Found</span>“Dismissed” outscored “pond” and “swan” for duck, through a different sense of the word.</p>
+                        <p><span class="label">Decision</span>Validate every clue against the intended meaning of the answer.</p>
+                    </figcaption>
+                </figure>
+
+                <h3 class="secondary-heading">From word associations to structured relationships</h3>
+                <p>
+                    Datamuse associations were broad but noisy, so I moved to ConceptNet, which describes how concepts
+                    relate. I narrowed clues to four relationships players recognize: <strong>features, characteristics,
+                    purpose, and abilities</strong> (HasA, HasProperty, UsedFor, CapableOf).
+                </p>
+                <p>
+                    A rule forcing each puzzle to mix relationship types pushed weaker clues in, so I dropped it:
+                    <strong>clue quality wins over variety.</strong> I also separated answer discovery from clue
+                    availability, so familiar words stayed eligible even when the data about them was thin.
+                </p>
+
+                <div class="pp-two-up">
+                    <figure class="pp-figure">
+                        <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartDatamuse"
+                            alt="stacked bar chart of accepted, needs review, and rejected candidate clues for 20 answers from a Datamuse experiment">
+                        <figcaption class="pp-caption">
+                            <strong>Datamuse, 20 answers:</strong> for many answers, more candidates needed review than were
+                            usable. Association data alone wasn't enough. Select to enlarge.
+                        </figcaption>
+                    </figure>
+                    <figure class="pp-figure">
+                        <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartConceptNet"
+                            alt="log scale bar chart: 678,241 single-word candidates, 25,952 suitable before clue filtering, 698 with at least six valid candidates">
+                        <figcaption class="pp-caption">
+                            <strong>ConceptNet:</strong> 678,241 candidates, but only 698 answers with six valid clues.
+                            Recognizable answers with enough good clues are rare.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <figure class="pp-figure pp-figure-feature">
+                    <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartEditorial"
+                        alt="bar chart of populated clues per puzzle in a 1,000-puzzle preview: 92 puzzles with 0 clues and 316 with all 6">
+                    <figcaption class="pp-insight">
+                        <p><span class="label">Investigating</span>Were generated puzzles ready to play?</p>
+                        <p><span class="label">Found</span>Only 316 of 1,000 preview puzzles had all six clues; 92 had none.</p>
+                        <p><span class="label">Decision</span>An AI-assisted editorial pass for clarity, grammar, variety, and quality, backed by my own review and testing.</p>
+                    </figcaption>
+                </figure>
+
+                <p class="pp-note">These four charts are content-generation statistics, not player data.</p>
+            </section>
+
+            <!-- 05 Interaction design -->
+            <section id="interaction" class="pp-section" data-section="Interaction design">
+                <header class="pp-head">
+                    <span class="label">05 — Interaction design</span>
+                    <h2 class="primary-heading">Every guess leaves you knowing more</h2>
+                    <p class="lead">
+                        Three decisions carry the experience: <strong>keep information visible, make wrong guesses
+                        informative, and put the most useful guesses first.</strong>
+                    </p>
+                </header>
+
+                <div class="pp-split">
+                    <div class="pp-split-text">
+                        <h3 class="secondary-heading">Revealing information without losing context</h3>
+                        <p>
+                            All six clue positions are on screen from the start. Locked clues hold their place, so players
+                            always know how much is left, and unlocked clues never disappear.
+                        </p>
+                        <p>
+                            I explored showing one active clue at a time. It looked cleaner but made players remember
+                            earlier clues and hid how they relate, so <strong>every unlocked clue stays visible</strong>:
+                            recognition over recall.
+                        </p>
+                        <ol class="pp-legend-list">
+                            <li v-for="marker in annotations" :key="marker.n">
+                                <span class="pp-marker pp-marker-inline" aria-hidden="true">{{ marker.n }}</span>
+                                <span>{{ marker.text }}</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <figure class="pp-figure">
+                        <div class="pp-annotated">
+                            <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameInitial"
+                                alt="pinpoint start state with one unlocked clue, Transparent, five locked clues, six attempt dots, and a guess field">
+                            <span v-for="marker in annotations" :key="marker.n" class="pp-marker" aria-hidden="true"
+                                :style="{ left: marker.x + '%', top: marker.y + '%' }">{{ marker.n }}</span>
+                        </div>
+                        <figcaption class="pp-caption">The start of a puzzle. The in-progress state is at the top of this page.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="pp-split">
+                    <div class="pp-split-text">
+                        <h3 class="secondary-heading">Making every guess meaningful</h3>
+                        <p>
+                            Each wrong guess is rated by how closely its meaning relates to the answer. It measures
+                            relatedness, not the odds of being right, so <strong>a miss still points somewhere.</strong>
+                        </p>
+                        <p>
+                            The same scale appears on every guess and in How to Play, so players learn it by playing rather
+                            than reading.
+                        </p>
+                    </div>
+                    <figure class="pp-figure">
+                        <div class="pp-product">
+                            <div v-for="level in temperatures" :key="level.name" class="pp-temp-row"
+                                :style="{ '--t': level.color, '--t-bg': level.bg }">
+                                <span class="pp-pill">{{ level.name }}</span>
+                                <span class="pp-dots" :aria-label="`${level.dots} of 4 dots`">
+                                    <span v-for="dot in 4" :key="dot" class="pp-dot" :class="{ on: dot <= level.dots }"></span>
                                 </span>
+                                <span class="pp-temp-meaning">{{ level.meaning }}</span>
                             </div>
                         </div>
-                    </div>
-                    <div>
-                        <span class="label">Sorted by temperature (Pinpoint)</span>
-                        <div class="pp-product pp-guess-list">
-                            <div v-for="guess in guessesSorted" :key="guess.word" class="pp-guess"
-                                :style="{ '--t': guess.level.color, '--t-bg': guess.level.bg }">
-                                <span>{{ guess.word }}</span>
-                                <span class="pp-guess-meta">
-                                    <span class="pp-pill">{{ guess.level.name }}</span>
-                                    <span class="pp-dots">
-                                        <span v-for="dot in 4" :key="dot" class="pp-dot" :class="{ on: dot <= guess.level.dots }"></span>
-                                    </span>
-                                </span>
+                        <figcaption class="pp-caption">
+                            Color, a label, and dots carry the same message, so feedback never relies on color alone.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="pp-stack">
+                    <h3 class="secondary-heading">Prioritizing relevance over chronology</h3>
+                    <p>
+                        Guess history is sorted by temperature, not time. A chronological list records what happened; a
+                        sorted list shows <strong>your strongest lead first</strong>, ready to build on. It also makes it
+                        easier to compare related ideas and drop the ones going nowhere.
+                    </p>
+                    <figure class="pp-figure">
+                        <div class="pp-two-up">
+                            <div v-for="list in guessLists" :key="list.label">
+                                <span class="label" :class="{ 'pp-label-muted': !list.chosen }">{{ list.label }}</span>
+                                <div class="pp-product pp-guess-list">
+                                    <div v-for="guess in list.guesses" :key="guess.word" class="pp-guess"
+                                        :style="{ '--t': guess.level.color, '--t-bg': guess.level.bg }">
+                                        <span>{{ guess.word }}</span>
+                                        <span class="pp-guess-meta">
+                                            <span class="pp-pill">{{ guess.level.name }}</span>
+                                            <span class="pp-dots">
+                                                <span v-for="dot in 4" :key="dot" class="pp-dot" :class="{ on: dot <= guess.level.dots }"></span>
+                                            </span>
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                        <figcaption class="pp-caption">The same four guesses, in the order made and sorted. Illustrative example.</figcaption>
+                    </figure>
                 </div>
-                <figcaption id="sort-caption" class="pp-caption">
-                    The same four guesses, in the order they were made versus sorted by temperature. Illustrative example.
-                </figcaption>
-            </figure>
+            </section>
 
-            <p>With the strongest guesses on top, players can:</p>
-            <ul class="pp-checklist">
-                <li v-for="benefit in sortingBenefits" :key="benefit"><fa icon="check" />{{ benefit }}</li>
-            </ul>
-        </div>
-
-        <!-- ============ User testing ============ -->
-        <SectionBreak title="User testing & iteration" icon="users" />
-
-        <div class="pp-block">
-            <h3 class="secondary-heading">Testing with real players</h3>
-            <p>
-                User testing shaped Pinpoint throughout development. I ran sessions to check whether the experience
-                worked for people who had never seen it, and used what I learned to adjust clue quality, difficulty
-                progression, visual hierarchy, feedback, and interaction patterns.
-            </p>
-
-            <h4 class="pp-card-title pp-subheading">What I set out to learn</h4>
-            <ul class="pp-question-list pp-question-grid">
-                <li v-for="objective in testingObjectives" :key="objective">{{ objective }}</li>
-            </ul>
-
-            <template v-if="testingFindings.length">
-                <h4 class="pp-card-title pp-subheading">What I observed, and what changed</h4>
-                <div class="pp-findings">
-                    <div v-for="finding in testingFindings" :key="finding.observation" class="pp-finding">
-                        <div>
-                            <span class="label">Observation</span>
-                            <p>{{ finding.observation }}</p>
-                        </div>
-                        <fa icon="arrow-right" class="pp-finding-arrow" aria-hidden="true" />
-                        <div>
-                            <span class="label">Design change</span>
-                            <p>{{ finding.change }}</p>
-                        </div>
-                    </div>
-                </div>
-            </template>
-            <!-- Only visible in local development until testingFindings is filled in -->
-            <div v-else-if="isDev" class="pp-placeholder">
-                <strong>Placeholder (dev only):</strong> add real testing findings to <code>testingFindings</code> in
-                PinpointView.vue. For each one: what you observed and the design change it led to. Optionally add how
-                many sessions you ran and how. This block is hidden in production while the list is empty.
-            </div>
-
-            <h4 class="pp-card-title pp-subheading">Hypotheses I'm still validating</h4>
-            <p class="pp-note pp-note-top">These are design assumptions, not findings.</p>
-            <ul class="pp-list pp-hypotheses">
-                <li v-for="hypothesis in hypotheses" :key="hypothesis">{{ hypothesis }}</li>
-            </ul>
-        </div>
-
-        <!-- ============ Visual design ============ -->
-        <SectionBreak title="Visual design" icon="palette" />
-
-        <div class="pp-block">
-            <div class="pp-brand">
-                <div class="pp-brand-text">
-                    <h3 class="secondary-heading">An identity built on connection</h3>
-                    <p>
-                        The logo is six outer nodes connected to a central node. The outer nodes are the six clues and
-                        the center is the hidden answer. The nodes sit at different distances from the center, echoing
-                        the idea of semantic proximity behind the temperature feedback.
+            <!-- 06 Visual identity & final experience -->
+            <section id="visual-identity" class="pp-section" data-section="Visual identity">
+                <header class="pp-head">
+                    <span class="label">06 — Visual identity &amp; final experience</span>
+                    <h2 class="primary-heading">Quiet enough to let the clues lead</h2>
+                    <p class="lead">
+                        The interface stays out of the way of the clues, and <strong>the identity is built from the game's
+                        own structure.</strong>
                     </p>
+                </header>
+
+                <div class="pp-split">
+                    <div class="pp-split-text">
+                        <p>
+                            The logo is six nodes around a center: six clues and one hidden answer, at varying distances to
+                            echo semantic proximity.
+                        </p>
+                        <p>
+                            A serif wordmark gives the brand character; a clean sans-serif keeps the interface easy to read.
+                            Daily games like Fermi inspired the restraint, adapted to Pinpoint's clue grid and ranked guesses.
+                        </p>
+                    </div>
+                    <figure class="pp-figure pp-logo">
+                        <svg viewBox="0 0 240 200" role="img" aria-labelledby="logo-caption">
+                            <line v-for="node in logoNodes" :key="'l' + node.label" class="pp-logo-line"
+                                x1="120" y1="100" :x2="node.x" :y2="node.y" />
+                            <g v-for="node in logoNodes" :key="node.label">
+                                <circle class="pp-logo-node" :cx="node.x" :cy="node.y" r="7" />
+                                <text class="pp-logo-label" :x="node.x" :y="node.y + node.labelOffset" text-anchor="middle">{{ node.label }}</text>
+                            </g>
+                            <circle class="pp-logo-center" cx="120" cy="100" r="13" />
+                            <text class="pp-logo-label pp-logo-label-center" x="138" y="104" text-anchor="start">Answer</text>
+                        </svg>
+                        <figcaption id="logo-caption" class="pp-caption">The logo concept: six clues around one answer.</figcaption>
+                    </figure>
                 </div>
-                <figure class="pp-diagram pp-logo-diagram" aria-labelledby="logo-caption">
-                    <svg viewBox="0 0 240 200" role="img" aria-labelledby="logo-caption">
-                        <g class="pp-logo-lines">
-                            <line v-for="node in logoNodes" :key="'l' + node.label" x1="120" y1="100" :x2="node.x" :y2="node.y" />
-                        </g>
-                        <g v-for="node in logoNodes" :key="node.label">
-                            <circle class="pp-logo-node" :cx="node.x" :cy="node.y" r="7" />
-                            <text class="pp-logo-label" :x="node.x" :y="node.y + node.labelOffset" text-anchor="middle">{{ node.label }}</text>
-                        </g>
-                        <circle class="pp-logo-center" cx="120" cy="100" r="13" />
-                        <text class="pp-logo-label pp-logo-label-center" x="120" y="132" text-anchor="middle">Answer</text>
-                    </svg>
-                    <figcaption id="logo-caption" class="pp-caption">The logo concept: six clues around one answer</figcaption>
-                </figure>
-            </div>
 
-            <p>The visual direction combines:</p>
-            <ul class="pp-chips">
-                <li v-for="item in visualDirection" :key="item">{{ item }}</li>
-            </ul>
-
-            <p>
-                Visual inspiration came from contemporary daily games, including Fermi, especially its focused layout,
-                strong hierarchy, restrained interface, and confident use of color. I took those principles rather than
-                its interface, and adapted them to what Pinpoint needs to show at once: a clue grid, attempt progress,
-                and a ranked guess history.
-            </p>
-
-            <div class="pp-two-up">
-                <figure class="pp-figure">
-                    <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameInitial"
-                        alt="pinpoint in dark mode with one unlocked clue">
-                    <figcaption class="pp-caption">Dark theme</figcaption>
-                </figure>
-                <figure class="pp-figure">
+                <figure class="pp-figure pp-figure-medium">
                     <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameLight"
                         alt="pinpoint in light mode with one unlocked clue, Party Decoration">
-                    <figcaption class="pp-caption">Light theme</figcaption>
+                    <figcaption class="pp-caption">The light theme, with the same layout and states as the dark theme above.</figcaption>
                 </figure>
-            </div>
-        </div>
 
-        <!-- ============ Accessibility ============ -->
-        <div class="pp-block">
-            <h3 class="secondary-heading">Designing for accessibility and clarity</h3>
-            <p>
-                These were deliberate decisions to make the game easier to read and use. I haven't run a formal
-                accessibility audit yet, so I'm not claiming WCAG compliance.
-            </p>
-            <ul class="pp-checklist">
-                <li v-for="item in accessibility" :key="item"><fa icon="check" />{{ item }}</li>
-            </ul>
-        </div>
+                <p>
+                    Accessibility shaped these choices: feedback pairs color with words and dots, locked clues use a familiar
+                    icon, and both themes keep the same structure. I haven't run a formal accessibility audit yet, so that's
+                    on my list rather than a claim.
+                </p>
 
-        <!-- ============ Onboarding ============ -->
-        <SectionBreak title="Onboarding & completion" icon="flag-checkered" />
-
-        <Section showDot isColumn compact showImage :src2="howToPlay" sectionTitle="Learn by playing, with help one tap away"
-            alt="how to play dialog explaining the objective and the hot, warm, cool, and cold temperature guide"
-            contentOne="The main screen is intentionally minimal. Instead of an onboarding sequence, the game starts with the core interaction: one clue and a guess field."
-            contentTwo="A contextual How to Play dialog explains the objective, how incorrect guesses reveal more clues, and what each temperature level means."
-            contentThree="Experienced players go straight into the puzzle, while first-time players can get support whenever they need it." />
-
-        <Section showDot isColumn compact showImage :src2="gameSolved" sectionTitle="Closure, and a reason to come back"
-            alt="solved screen showing the answer Water, a score of 2 out of 6, a shareable result, and copy result and next puzzle buttons"
-            contentOne="I designed the end of the game as carefully as the guessing. The completion state shows whether the puzzle was solved, the answer, and how many attempts it took."
-            contentTwo="The shareable result sums up the round in colored squares without revealing the answer, so players can share their score without spoiling the puzzle for anyone else."
-            contentThree="Copy Result supports sharing, and Next Puzzle gives a clear next step that keeps players engaged without friction." />
-
-        <!-- ============ Analytics ============ -->
-        <SectionBreak title="Product analytics" icon="chart-column" />
-
-        <div class="pp-block">
-            <h3 class="secondary-heading">Learning from real player behavior</h3>
-            <p>
-                Launch wasn't the end of the design process. I integrated Google Analytics to collect gameplay data and
-                generate graphs of the guesses players make on each puzzle, along with their temperature levels. The
-                goal is to find puzzles with ineffective clues, misleading associations, or inconsistent difficulty.
-            </p>
-
-            <div class="pp-status-grid">
-                <div class="pp-card pp-card-strong">
-                    <span class="pp-status pp-status-live"><fa icon="check" /> In place</span>
-                    <h4 class="pp-card-title">Per-puzzle guess tracking</h4>
-                    <p>Guesses and their temperature levels are collected and graphed for individual puzzles.</p>
+                <p>
+                    There's no tutorial: the game opens on the first clue. <strong>Help and the ending are designed to be
+                    just as light.</strong>
+                </p>
+                <div class="pp-two-up">
+                    <figure class="pp-figure">
+                        <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="howToPlay"
+                            alt="how to play dialog explaining the objective and the hot, warm, cool, and cold temperature guide">
+                        <figcaption class="pp-caption">
+                            <strong>How to Play</strong> explains the goal and temperature guide when a player asks, and
+                            stays out of the way when they don't.
+                        </figcaption>
+                    </figure>
+                    <figure class="pp-figure">
+                        <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameSolved"
+                            alt="solved screen showing the answer Water, a score of 2 out of 6, a shareable result, and copy result and next puzzle buttons">
+                        <figcaption class="pp-caption">
+                            <strong>Completion</strong> shows the answer, the score, and a spoiler-free result to share,
+                            with Next Puzzle as the clear next step.
+                        </figcaption>
+                    </figure>
                 </div>
-                <div v-for="item in plannedAnalytics" :key="item.title" class="pp-card">
-                    <span class="pp-status">Planned</span>
-                    <h4 class="pp-card-title">{{ item.title }}</h4>
-                    <p>{{ item.text }}</p>
-                </div>
-            </div>
+            </section>
 
-            <h4 class="pp-card-title pp-subheading">Questions the data can answer</h4>
-            <ul class="pp-question-list pp-question-grid">
-                <li v-for="question in analyticsQuestions" :key="question">{{ question }}</li>
-            </ul>
+            <!-- 07 Product analytics -->
+            <section id="analytics" class="pp-section" data-section="Analytics">
+                <header class="pp-head">
+                    <span class="label">07 — Product analytics &amp; continuous improvement</span>
+                    <h2 class="primary-heading">A product that improves over time</h2>
+                    <p class="lead">
+                        <strong>Launch started a feedback loop; it didn't end the design.</strong> Google Analytics records
+                        every guess and its temperature for each puzzle.
+                    </p>
+                </header>
 
-            <figure class="pp-diagram" aria-labelledby="dist-caption">
-                <div class="pp-chart">
-                    <div class="pp-chart-head">
-                        <h4 class="pp-card-title">Temperature distribution by puzzle</h4>
-                        <span class="pp-status">Illustrative data</span>
+                <ol class="pp-loop pp-loop-five">
+                    <li v-for="(step, index) in improvementLoop" :key="step">
+                        <span class="pp-loop-number">{{ index + 1 }}</span>{{ step }}
+                    </li>
+                </ol>
+
+                <div class="pp-two-up pp-analytics-lists">
+                    <div>
+                        <h3 class="pp-title"><span class="pp-status pp-status-live">Collected today</span></h3>
+                        <ul class="pp-list">
+                            <li>Every guess made on each puzzle</li>
+                            <li>The temperature of each guess</li>
+                            <li>Per-puzzle graphs of guesses and temperatures</li>
+                        </ul>
                     </div>
-                    <ul class="pp-legend" aria-hidden="true">
-                        <li v-for="level in temperatures" :key="level.name">
-                            <span class="pp-legend-swatch" :style="{ background: level.color }"></span>{{ level.name }}
-                        </li>
-                    </ul>
-                    <div v-for="row in temperatureDistribution" :key="row.puzzle" class="pp-chart-row">
-                        <span class="pp-chart-label">{{ row.puzzle }}</span>
-                        <div class="pp-chart-bar" role="img" :aria-label="distributionLabel(row)">
-                            <span v-for="(level, i) in temperatures" :key="level.name" class="pp-chart-segment"
-                                :style="{ width: row.values[i] + '%', background: level.color }"></span>
+                    <div>
+                        <h3 class="pp-title"><span class="pp-status">Signals worth investigating</span></h3>
+                        <ul class="pp-list">
+                            <li v-for="signal in signals" :key="signal">{{ signal }}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <figure class="pp-figure">
+                    <div class="pp-chart">
+                        <div class="pp-chart-head">
+                            <h3 class="pp-title">Temperature distribution by puzzle</h3>
+                            <span class="pp-status">Illustrative data</span>
                         </div>
-                        <span class="pp-chart-flag" :class="{ visible: needsReview(row) }">
-                            <fa icon="flag" /> Review
-                        </span>
+                        <ul class="pp-chart-legend" aria-hidden="true">
+                            <li v-for="level in temperatures" :key="level.name">
+                                <span class="pp-swatch" :style="{ background: level.color }"></span>{{ level.name }}
+                            </li>
+                        </ul>
+                        <div v-for="row in temperatureDistribution" :key="row.puzzle" class="pp-chart-row">
+                            <span class="pp-chart-label">{{ row.puzzle }}</span>
+                            <div class="pp-chart-bar" role="img" :aria-label="distributionLabel(row)">
+                                <span v-for="(level, i) in temperatures" :key="level.name" class="pp-chart-segment"
+                                    :style="{ width: row.values[i] + '%', background: level.color }"></span>
+                            </div>
+                            <span class="pp-chart-flag" :class="{ visible: worthInvestigating(row) }">
+                                <fa icon="magnifying-glass" /> Investigate
+                            </span>
+                        </div>
                     </div>
+                    <figcaption class="pp-caption">
+                        A planned comparison view with placeholder values, not real player data. A mostly Cold puzzle is
+                        flagged for a closer look, not judged broken: <strong>a cold share is a signal, not proof.</strong>
+                    </figcaption>
+                </figure>
+
+                <p>
+                    When a puzzle stands out, I read its clues alongside the wrong guesses it attracts. If players keep
+                    drifting toward the same unrelated idea, that clue is the first candidate for a rewrite, and the next
+                    round of guesses shows whether the change helped.
+                </p>
+                <p>
+                    Next, I want to track how relatedness changes as each clue unlocks, and compare difficulty across
+                    puzzles once completion data is available.
+                </p>
+            </section>
+
+            <!-- 08 Reflection -->
+            <section id="reflection" class="pp-section" data-section="Reflection">
+                <header class="pp-head">
+                    <span class="label">08 — Reflection &amp; next steps</span>
+                    <h2 class="primary-heading">What Pinpoint taught me</h2>
+                </header>
+
+                <ul class="pp-lessons">
+                    <li v-for="lesson in lessons" :key="lesson.title">
+                        <h3 class="pp-title">{{ lesson.title }}</h3>
+                        <p>{{ lesson.text }}</p>
+                    </li>
+                </ul>
+
+                <p>
+                    I don't think of Pinpoint as finished. Every puzzle played tells me something new about what makes a clue
+                    useful, and that's what I design from next.
+                </p>
+
+                <div class="pp-cta">
+                    <p class="lead">Today's puzzle takes a couple of minutes.</p>
+                    <ProjectLinks :links="links" />
                 </div>
-                <figcaption id="dist-caption" class="pp-caption">
-                    A planned view comparing the share of Hot, Warm, Cool, and Cold guesses across puzzles. Puzzles where
-                    most guesses are Cold get flagged for editorial review. Placeholder values, not real player data.
-                </figcaption>
-            </figure>
-
-            <h4 class="pp-card-title pp-subheading">A continuous improvement loop</h4>
-            <ol class="pp-loop pp-loop-compact">
-                <li v-for="(step, index) in improvementLoop" :key="step" class="pp-loop-step">
-                    <span class="pp-loop-number">{{ index + 1 }}</span>
-                    <span>{{ step }}</span>
-                </li>
-            </ol>
-            <p>
-                Analytics creates a feedback loop between how people actually play and how future puzzles are written,
-                so the game keeps improving after launch.
-            </p>
+            </section>
         </div>
-
-        <!-- ============ Final design ============ -->
-        <SectionBreak title="The final design" icon="star" />
-
-        <div class="pp-gallery">
-            <figure v-for="shot in showcase" :key="shot.caption" class="pp-figure" :class="{ 'pp-gallery-wide': shot.wide }">
-                <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="shot.src" :alt="shot.alt">
-                <figcaption class="pp-caption">{{ shot.caption }}</figcaption>
-            </figure>
-        </div>
-
-        <!-- ============ Reflection ============ -->
-        <SectionBreak title="Reflection & next steps" icon="lightbulb" />
-
-        <div class="pp-block">
-            <div class="pp-pair">
-                <div>
-                    <h3 class="secondary-heading">What this project taught me</h3>
-                    <ul class="pp-list">
-                        <li v-for="takeaway in takeaways" :key="takeaway">{{ takeaway }}</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="secondary-heading">What's next</h3>
-                    <ul class="pp-list">
-                        <li v-for="next in nextSteps" :key="next">{{ next }}</li>
-                    </ul>
-                </div>
-            </div>
-            <p class="lead pp-closing">
-                Pinpoint isn't finished, and that's the point. Every puzzle played is new information about what makes a
-                clue useful, and I treat the product as something to keep observing, testing, and improving.
-            </p>
-
-            <div class="pp-cta">
-                <p class="lead">See it for yourself: today's puzzle takes a couple of minutes.</p>
-                <ProjectLinks :links="[links[0]]" />
-            </div>
-        </div>
-    </div>
+    </CaseStudyLayout>
 </template>
 
 <script>
 import Section from '../components/Section.vue';
-import SectionBreak from '../components/SectionBreak.vue';
 import Overview from '../components/Overview.vue';
+import CaseStudyLayout from '../components/CaseStudyLayout.vue';
 import ProjectLinks from '../components/ProjectLinks.vue';
 import heroPinpoint from '../assets/images/pinpoint/hero-pinpoint.webp';
 import gameInitial from '../assets/images/pinpoint/game-initial.webp';
-import gameInProgress from '../assets/images/pinpoint/game-in-progress.webp';
 import gameSolved from '../assets/images/pinpoint/game-solved.webp';
 import gameLight from '../assets/images/pinpoint/game-light.webp';
 import howToPlay from '../assets/images/pinpoint/how-to-play.webp';
@@ -672,110 +492,58 @@ const GUESSES = [
 export default {
     setup() {
         return {
-            heroPinpoint, gameInitial, gameInProgress, gameSolved, gameLight, howToPlay,
+            heroPinpoint, gameInitial, gameSolved, gameLight, howToPlay,
             chartDatamuse, chartDuck, chartEditorial, chartConceptNet
         };
     },
     data() {
         return {
-            isDev: import.meta.env.DEV,
             links: [
-                { href: 'https://pinpoint-gg.netlify.app/', label: 'Play Pinpoint', icon: 'play', primary: true },
-                { href: 'https://pinpoint-gg.netlify.app/', label: 'pinpoint-gg.netlify.app', icon: 'up-right-from-square' }
+                { href: 'https://pinpoint-gg.netlify.app/', label: 'Play Pinpoint', icon: 'play', primary: true }
             ],
             challenges: [
-                'How can players make meaningful guesses with limited information?',
-                'How can an incorrect guess still feel productive?',
-                'How can semantic similarity be communicated without overwhelming players?',
-                'How can clues progressively reduce uncertainty?',
-                'How can the interface stay simple while communicating several game states?',
-                'How can hundreds of puzzles keep a consistent level of quality?'
-            ],
-            principles: [
-                { icon: 'door-open', title: 'Low barrier to entry', text: 'Players should understand the core interaction without reading instructions first.' },
-                { icon: 'comment-dots', title: 'Meaningful feedback', text: 'Every valid guess returns information that helps with the next decision.' },
-                { icon: 'layer-group', title: 'Progressive discovery', text: 'Information arrives gradually, so solving feels like discovery.' },
-                { icon: 'arrow-trend-up', title: 'Productive failure', text: 'A wrong guess moves the player forward instead of only costing a turn.' },
-                { icon: 'eye', title: 'Recognition over recall', text: 'Revealed clues and past guesses stay on screen, so nothing has to be memorized.' },
-                { icon: 'feather', title: 'Minimal cognitive load', text: 'Clues, guesses, and feedback come first. Anything competing with them goes.' },
-                { icon: 'rotate-right', title: 'Replayability', text: 'A short, satisfying session that’s easy to come back to tomorrow.' }
+                { title: 'Make incomplete information actionable', text: 'One clue isn’t much to go on. Players need enough direction to make a real first guess, not a random one.' },
+                { title: 'Make incorrect guesses productive', text: 'A wrong guess should teach the player something, not just cost an attempt.' },
+                { title: 'Keep every puzzle approachable', text: 'Hundreds of daily puzzles need to feel consistently fair, whichever day you play.' }
             ],
             loop: [
-                'Show the first clue',
-                'The player makes a guess',
-                'Measure how related the guess is to the answer',
-                'Show the result as temperature feedback',
-                'Unlock the next clue if the guess is wrong',
-                'Solved, or all six attempts used'
+                'See a clue',
+                'Make a guess',
+                'Measure how related it is',
+                'Show temperature feedback',
+                'Unlock the next clue',
+                'Repeat until solved or six attempts'
             ],
-            clueProblems: [
-                'Too vague to guide a guess',
-                'Related, but not recognizable',
-                'Repetitive or redundant',
-                'From a different meaning of the word',
-                'Grammatically unnatural',
-                'Too revealing, or not revealing enough',
-                'Inconsistent in difficulty'
+            // TODO(Kyle): fill in `finding` with real evidence from your testing sessions.
+            // A topic with a finding renders as an Observation → Friction → Decision → Outcome card;
+            // topics without one stay in the "What I tested" table.
+            research: [
+                { topic: 'First-clue difficulty', question: 'Is the first clue enough to make a real guess?', related: 'First-clue standard in the clue rules (04)', finding: null },
+                { topic: 'Recognizable associations', question: 'Do players see how a clue relates to the answer?', related: 'Recognizable concepts and one consistent meaning (04)', finding: null },
+                { topic: 'Temperature feedback', question: 'Do players understand Hot to Cold without explanation?', related: 'Color, label, and dot feedback (05)', finding: null },
+                { topic: 'Visible clues', question: 'Do players refer back to earlier clues?', related: 'Every unlocked clue stays visible (05)', finding: null },
+                { topic: 'Guessing behavior', question: 'Do players build on their earlier guesses?', related: 'Guess history sorted by temperature (05)', finding: null },
+                { topic: 'Difficulty and frustration', question: 'Where do puzzles feel unfair?', related: 'Editorial review (04) and gameplay analytics (07)', finding: null }
             ],
-            clueFramework: [
-                'Recognizable, familiar concepts',
-                'A meaningful, moderately distinctive first clue',
-                'Each clue more useful than the last',
-                'Six distinct clues that each add something new',
-                'Natural, concise language',
-                'One consistent meaning of the answer',
-                'No accidental answer leakage',
-                '29 characters or fewer per clue'
+            clueRules: [
+                { before: 'Too vague to guide a guess', after: 'Distinctive enough to act on, especially the first clue' },
+                { before: 'Related, but unfamiliar', after: 'Recognizable, everyday concepts' },
+                { before: 'From another meaning of the word', after: 'One consistent meaning of the answer' },
+                { before: 'Redundant with other clues', after: 'Six clues that each add something new' },
+                { before: 'Unnatural or wordy', after: 'Natural phrasing, 29 characters max' },
+                { before: 'Gives the answer away', after: 'No answer leakage' },
+                { before: 'Uneven difficulty', after: 'Each clue more useful than the last' }
             ],
-            relations: [
-                { name: 'HasA', text: 'Physical features and components' },
-                { name: 'HasProperty', text: 'Recognizable characteristics' },
-                { name: 'UsedFor', text: 'Purpose and function' },
-                { name: 'CapableOf', text: 'Actions and capabilities' }
-            ],
-            // Marker positions are percentages of the in-progress screenshot
+            // Marker positions are percentages of the start-state screenshot
             annotations: [
-                { n: 1, x: 9, y: 26, title: 'Unlocked clues', text: 'stay visible, so players can compare them at any time.' },
-                { n: 2, x: 55, y: 46, title: 'Locked clues', text: 'use a recognizable lock icon and keep their size, so the grid never shifts.' },
-                { n: 3, x: 40, y: 55.7, title: 'Attempt dots', text: 'show how many guesses have been used and how many remain.' },
-                { n: 4, x: 6, y: 69, title: 'Guess history', text: 'is sorted by temperature, strongest lead first.' },
-                { n: 5, x: 6, y: 86, title: 'One input', text: 'is always in the same place, ready for the next guess.' }
-            ],
-            disclosureDecisions: [
-                'Keep every unlocked clue visible at the same time',
-                'Use a predictable two-column, three-row grid',
-                'Make available and locked clues clearly different',
-                'Show how much information remains',
-                'Never make players navigate between clues',
-                'Keep clue tiles the same size to avoid layout movement'
+                { n: 1, x: 10, y: 33.5, text: 'Unlocked clues stay in view for the whole puzzle.' },
+                { n: 2, x: 54, y: 33.5, text: 'Locked clues keep their size and a familiar lock icon, so the grid never shifts.' },
+                { n: 3, x: 40.5, y: 70, text: 'Attempt dots show how many guesses remain.' }
             ],
             temperatures: TEMPERATURES,
-            guessesChronological: GUESSES,
-            guessesSorted: [...GUESSES].sort((a, b) => b.level.dots - a.level.dots),
-            sortingBenefits: [
-                'Spot their strongest guesses immediately',
-                'Compare related concepts side by side',
-                'Reconsider assumptions that aren’t paying off',
-                'See patterns between the clues and earlier guesses',
-                'Skip past guesses that didn’t help'
-            ],
-            testingObjectives: [
-                'Do new players understand the game without help?',
-                'Does the first clue give enough direction?',
-                'Do players understand the temperature feedback?',
-                'Do players use earlier guesses to inform the next one?',
-                'Do clues become more useful as they unlock?',
-                'Do misleading clues frustrate players?',
-                'Does finishing a puzzle feel satisfying?',
-                'Would players come back for another puzzle?'
-            ],
-            // TODO(Kyle): add real findings from your testing sessions, e.g.
-            // { observation: 'What you saw players do or say', change: 'What you changed in response' }
-            testingFindings: [],
-            hypotheses: [
-                'Sorting guesses by temperature helps players find their strongest lead faster than a chronological list.',
-                'Pairing color with a label and dots makes feedback readable for players who can’t rely on color.',
-                'A moderately distinctive first clue reduces early frustration more than a broad one.'
+            guessLists: [
+                { label: 'Chronological', chosen: false, guesses: GUESSES },
+                { label: 'Sorted by temperature (Pinpoint)', chosen: true, guesses: [...GUESSES].sort((a, b) => b.level.dots - a.level.dots) }
             ],
             logoNodes: [
                 { label: '1', x: 120, y: 22, labelOffset: -12 },
@@ -785,40 +553,13 @@ export default {
                 { label: '5', x: 52, y: 142, labelOffset: 22 },
                 { label: '6', x: 70, y: 62, labelOffset: -12 }
             ],
-            visualDirection: [
-                'A distinctive serif wordmark',
-                'Clean sans-serif interface type',
-                'Rounded interactive components',
-                'Minimal visual noise',
-                'Consistent spacing',
-                'A focused game container',
-                'Clear interactive states',
-                'Color-coded feedback',
-                'Light and dark themes'
-            ],
-            accessibility: [
-                'Color is always paired with a text label and a dot indicator',
-                'Light and dark themes',
-                'Recognizable lock icons for unavailable clues',
-                'Consistent interaction patterns from round to round',
-                'Clear input and feedback states',
-                'Revealed information stays visible',
-                'Nothing on screen competes with the clues and feedback'
-            ],
-            plannedAnalytics: [
-                { title: 'Temperature distribution', text: 'The share of Hot, Warm, Cool, and Cold guesses compared across puzzles.' },
-                { title: 'Progression by attempt', text: 'How relatedness changes as players unlock more clues.' },
-                { title: 'Difficulty comparison', text: 'Attempts needed to solve each puzzle, once completion data is available.' },
-                { title: 'Recurring wrong guesses', text: 'Common incorrect guesses per puzzle, to spot misleading clues.' },
-                { title: 'Quality monitoring', text: 'A dashboard highlighting puzzles that may need editorial review.' }
-            ],
-            analyticsQuestions: [
-                'Which puzzles consistently produce Cold guesses?',
-                'Are players making progress after each new clue?',
-                'Which clues may lead players toward unrelated concepts?',
-                'Which puzzles are unusually difficult?',
-                'Do certain answers produce the same wrong guesses again and again?',
-                'Does the temperature feedback match what players intuitively expect?'
+            improvementLoop: ['Observe', 'Identify friction', 'Investigate', 'Refine', 'Measure'],
+            signals: [
+                'Puzzles with disproportionately Cold guesses',
+                'Clues that pull players toward unrelated ideas',
+                'The same wrong guesses, again and again',
+                'Inconsistent difficulty between puzzles',
+                'Feedback that doesn’t match intuition'
             ],
             // Illustrative placeholder values (Hot, Warm, Cool, Cold percentages). Replace with your analytics export.
             temperatureDistribution: [
@@ -829,131 +570,102 @@ export default {
                 { puzzle: 'Puzzle E', values: [8, 14, 26, 52] },
                 { puzzle: 'Puzzle F', values: [22, 32, 28, 18] }
             ],
-            improvementLoop: [
-                'Observe player behavior',
-                'Identify potential friction',
-                'Investigate the puzzle',
-                'Revise clues or feedback',
-                'Monitor what happens next'
-            ],
-            showcase: [
-                { src: gameInProgress, caption: 'In progress: unlocked clues and temperature-sorted guesses', alt: 'pinpoint in progress with three unlocked clues and two guesses', wide: true },
-                { src: gameInitial, caption: 'Start of a puzzle (dark theme)', alt: 'pinpoint start state in dark mode' },
-                { src: gameLight, caption: 'Start of a puzzle (light theme)', alt: 'pinpoint start state in light mode' },
-                { src: gameSolved, caption: 'Solved, with a shareable result', alt: 'pinpoint solved screen with the answer Water and a score of 2 out of 6' },
-                { src: howToPlay, caption: 'How to Play dialog', alt: 'pinpoint how to play dialog with the temperature guide' }
-            ],
-            takeaways: [
-                'Content quality directly shapes usability.',
-                'Technically accurate information isn’t always meaningful to people.',
-                'A wrong answer can be a useful learning moment.',
-                'Information hierarchy should serve the user’s immediate goal.',
-                'Progressive disclosure works best when earlier context stays in view.',
-                'Automation needs editorial judgment and human testing.',
-                'Analytics reveals problems that are hard to predict during design.'
-            ],
-            nextSteps: [
-                'Keep refining puzzle difficulty',
-                'Improve clues based on real gameplay',
-                'Evaluate how accurate the temperature feedback feels',
-                'Look into retention and repeat play',
-                'Keep running usability tests',
-                'Run a formal accessibility evaluation'
+            lessons: [
+                { title: 'Content is part of the experience', text: 'The clues are the interface. Their quality, more than any layout decision, decided whether a puzzle felt fair.' },
+                { title: 'Valid isn’t the same as intuitive', text: 'A clue can be technically correct and still fail the person reading it. Data finds candidates; judgment and testing pick the good ones.' },
+                { title: 'Design continues after launch', text: 'Testing, observation, and iteration are how Pinpoint keeps getting better, one puzzle at a time.' }
             ]
         }
     },
+    computed: {
+        documentedFindings() {
+            return this.research.filter(item => item.finding);
+        },
+        openTopics() {
+            return this.research.filter(item => !item.finding);
+        }
+    },
     methods: {
-        needsReview(row) {
+        worthInvestigating(row) {
             return row.values[3] >= 40;
         },
         distributionLabel(row) {
             const parts = this.temperatures.map((level, i) => `${row.values[i]}% ${level.name}`).join(', ');
-            return `${row.puzzle}: ${parts}${this.needsReview(row) ? '. Flagged for review.' : ''}`;
+            return `${row.puzzle}: ${parts}${this.worthInvestigating(row) ? '. Flagged to investigate.' : ''}`;
         }
     },
-    components: { Section, SectionBreak, Overview, ProjectLinks }
+    components: { CaseStudyLayout, Section, Overview, ProjectLinks }
 }
 </script>
 
 <style lang="less" scoped>
-/* ---------- Shared building blocks ---------- */
-.pp-block {
+/* Ordered lists here draw their own numbers */
+ol {
+    list-style: none;
+}
+
+/* ---------- Section rhythm ---------- */
+.pp-section {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-5);
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--color-border);
 
-    > p,
-    > ul {
-        max-width: 760px;
+    > p {
+        max-width: 720px;
         margin: 0;
     }
 }
 
-.pp-intro {
-    margin: 0;
+.pp-section-first {
+    gap: var(--space-2);
+    padding-top: 0;
+    border-top: none;
 }
 
-.pp-subheading {
-    margin-top: var(--space-4);
+.pp-head {
+    max-width: 760px;
+
+    .primary-heading {
+        margin-bottom: var(--space-3);
+    }
+
+    .lead {
+        margin: 0;
+    }
 }
 
-.pp-card-title {
+.pp-title {
     font-family: var(--font-heading);
     font-size: var(--text-lg);
     font-weight: var(--fw-semibold);
     line-height: 1.3;
     color: var(--color-heading);
-    margin: 0;
+    margin: 0 0 var(--space-2);
 }
 
-.pp-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background-color: var(--color-surface);
-
-    p {
-        margin: 0;
-    }
-
-    .label {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-    }
+strong {
+    color: var(--color-heading);
+    font-weight: var(--fw-semibold);
 }
 
-.pp-card-strong {
-    border-color: rgba(34, 197, 94, 0.45);
-
-    .label {
-        color: #4ade80;
-    }
-}
-
-.pp-card-weak .label {
+.pp-label-muted {
     color: var(--color-text-muted);
 }
 
-.pp-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
+.pp-label-good {
+    color: #4ade80;
 }
 
-.pp-two-up {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-    align-items: start;
+.pp-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
 }
 
-.pp-figure,
-.pp-diagram {
-    margin: var(--space-2) 0;
+/* ---------- Figures ---------- */
+.pp-figure {
+    margin: 0;
 
     img {
         display: block;
@@ -964,277 +676,231 @@ export default {
     }
 }
 
-.pp-caption {
+.pp-figure-feature {
     margin-top: var(--space-3);
+}
+
+.pp-figure-medium {
+    width: min(100%, 820px);
+    align-self: center;
+}
+
+.pp-caption {
+    margin: var(--space-3) 0 0;
     font-size: var(--text-sm);
+    line-height: 1.55;
     color: var(--color-text-muted);
 }
 
-.pp-note {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    margin-top: calc(-1 * var(--space-2)) !important;
-}
-
-.pp-note-top {
-    margin-top: calc(-1 * var(--space-3)) !important;
-}
-
-/* Lists */
-.pp-question-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-
-    li {
-        position: relative;
-        padding: var(--space-3) var(--space-4) var(--space-3) var(--space-7);
-        border-radius: var(--radius);
-        background-color: var(--color-surface);
-        color: var(--color-text);
-
-        &::before {
-            content: '?';
-            position: absolute;
-            left: var(--space-4);
-            top: 50%;
-            transform: translateY(-50%);
-            display: grid;
-            place-items: center;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background-color: var(--color-accent);
-            color: var(--color-ink);
-            font-family: var(--font-heading);
-            font-size: 0.75rem;
-            font-weight: var(--fw-bold);
-        }
-    }
-}
-
-.pp-block > .pp-question-grid {
+/* Investigating / Found / Decision captions under the key charts */
+.pp-insight {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: none;
-}
-
-.pp-checklist {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3) var(--space-5);
-
-    li {
-        display: flex;
-        align-items: baseline;
-        gap: var(--space-3);
-        color: var(--color-text);
-
-        svg {
-            flex: none;
-            color: #4ade80;
-        }
-    }
-}
-
-.pp-block > .pp-checklist {
-    max-width: none;
-}
-
-.pp-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding-left: var(--space-5);
-    list-style: disc;
-
-    li::marker {
-        color: var(--color-accent);
-    }
-}
-
-.pp-hypotheses li {
-    font-style: italic;
-}
-
-.pp-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-
-    li {
-        padding: var(--space-2) var(--space-4);
-        border: 1px solid var(--color-border);
-        border-radius: 999px;
-        background-color: var(--color-surface);
-        color: var(--color-text);
-        font-family: var(--font-heading);
-        font-size: var(--text-sm);
-    }
-}
-
-.pp-chips-muted li {
-    color: var(--color-text-muted);
-    text-decoration: line-through;
-    text-decoration-color: rgba(248, 113, 113, 0.7);
-}
-
-/* Callouts */
-.pp-callout {
-    max-width: 760px;
-    padding: var(--space-5) var(--space-6);
-    border-left: 3px solid var(--color-accent);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    background-color: var(--color-surface);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-4);
 
     p {
-        margin: var(--space-2) 0 0;
+        margin: 0;
+        font-size: var(--text-sm);
+        line-height: 1.55;
     }
 }
 
-.pp-callout-accent {
-    border-left-color: #22c55e;
-}
-
-.pp-callout-quote {
-    margin: 0 !important;
-    font-family: var(--font-heading);
-    font-size: var(--text-xl);
-    font-weight: var(--fw-semibold);
-    color: var(--color-heading);
-}
-
-.pp-placeholder {
-    padding: var(--space-4) var(--space-5);
-    border: 2px dashed #fbbf24;
-    border-radius: var(--radius);
-    color: var(--color-text);
-    font-size: var(--text-sm);
-}
-
-/* ---------- Core loop diagram ---------- */
-.pp-loop {
+.pp-two-up {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-5);
-    counter-reset: none;
+    align-items: start;
 }
 
-.pp-loop-compact {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+/* Text beside a visual */
+.pp-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--space-6);
+    align-items: center;
+    margin-top: var(--space-3);
 }
 
-.pp-loop-step {
-    position: relative;
+.pp-split-text p {
+    margin: 0 0 var(--space-3);
+}
+
+.pp-stack {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    padding: var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    font-size: var(--text-sm);
-    line-height: 1.45;
+    margin-top: var(--space-3);
 
-    /* Arrow to the next step */
-    &:not(:last-child)::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        right: calc(-1 * var(--space-5) + 4px);
-        width: calc(var(--space-5) - 8px);
-        height: 2px;
-        background-color: var(--color-accent);
-        opacity: 0.6;
+    > p {
+        max-width: 720px;
+        margin: 0;
+    }
+}
+
+/* ---------- 02 challenges + loops ---------- */
+.pp-challenges {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+
+    p {
+        margin: 0;
+    }
+}
+
+.pp-challenge-number {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    color: var(--color-accent);
+}
+
+.pp-loop {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-4);
+
+    li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-4);
+        border-radius: var(--radius);
+        background-color: var(--color-surface);
+        font-size: var(--text-sm);
+        line-height: 1.4;
+        color: var(--color-text);
+
+        /* Connector to the next step */
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: calc(-1 * var(--space-4));
+            width: var(--space-4);
+            height: 2px;
+            background-color: var(--color-accent);
+            opacity: 0.5;
+        }
+    }
+}
+
+.pp-loop-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    li {
+        align-items: center;
+        flex-direction: row;
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        color: var(--color-heading);
     }
 }
 
 .pp-loop-number {
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
+    flex: none;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background-color: var(--color-accent);
     color: var(--color-ink);
     font-family: var(--font-heading);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     font-weight: var(--fw-bold);
 }
 
-.pp-loop-repeat {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin: var(--space-4) 0 0;
+/* ---------- Tables ---------- */
+.pp-table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: var(--text-sm);
-    color: var(--color-accent);
-}
 
-/* ---------- Relations, decisions, signals ---------- */
-.pp-relations {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-4);
-}
+    th {
+        padding: 0 var(--space-4) var(--space-3) 0;
+        border-bottom: 1px solid var(--color-border);
+        font-family: var(--font-heading);
+        font-size: var(--text-xs);
+        font-weight: var(--fw-semibold);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: left;
+        color: var(--color-accent);
+    }
 
-.pp-relation-name {
-    font-family: var(--font-code);
-    font-size: var(--text-base);
-    font-weight: var(--fw-semibold);
-    color: var(--color-accent);
-}
-
-.pp-decisions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-}
-
-.pp-decision {
-    padding: var(--space-5);
-    border-top: 2px solid var(--color-accent);
-    background-color: var(--color-surface);
-    border-radius: 0 0 var(--radius) var(--radius);
-
-    p {
-        margin: var(--space-2) 0 0;
+    td {
+        width: 50%;
+        padding: var(--space-3) var(--space-4) var(--space-3) 0;
+        border-bottom: 1px solid var(--color-border);
+        vertical-align: top;
+        color: var(--color-text);
+        line-height: 1.5;
     }
 }
 
-.pp-signals {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+/* ---------- 03 findings ---------- */
+.pp-findings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
 }
 
-.pp-signal-number {
-    font-family: var(--font-heading);
-    font-size: var(--text-2xl);
-    font-weight: var(--fw-bold);
-    color: var(--color-accent);
-    line-height: 1;
+.pp-finding-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+
+    li {
+        padding-top: var(--space-3);
+        border-top: 2px solid var(--color-accent);
+        font-size: var(--text-sm);
+        color: var(--color-text);
+    }
+}
+
+/* ---------- 04 clue example ---------- */
+.pp-example {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: var(--space-4);
+    max-width: 720px;
+}
+
+.pp-example-arrow {
+    margin-bottom: var(--space-4);
+    color: var(--color-text-muted);
+}
+
+.pp-example-caption {
+    grid-column: 1 / -1;
+    margin-top: 0;
 }
 
 .pp-clue {
-    margin: var(--space-2) 0 !important;
+    margin: var(--space-1) 0 0;
     padding: var(--space-3) var(--space-4);
     border-radius: 10px;
     background-color: #22c55e;
     color: #0a0a0a;
     font-family: var(--font-nav);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     font-weight: 500;
     text-align: center;
 }
 
-.pp-card-weak .pp-clue {
+.pp-clue-weak {
     background-color: #2a2a2a;
     color: #d4d4d4;
 }
 
-/* ---------- Annotated screenshot ---------- */
+/* ---------- 05 annotated screenshot ---------- */
 .pp-annotated {
     position: relative;
 }
@@ -1259,13 +925,17 @@ export default {
 .pp-marker-inline {
     position: static;
     flex: none;
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
     transform: none;
 }
 
-.pp-annotation-legend {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3) var(--space-5);
+.pp-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
 
     li {
         display: flex;
@@ -1274,10 +944,6 @@ export default {
         font-size: var(--text-sm);
         color: var(--color-text);
     }
-
-    strong {
-        color: var(--color-heading);
-    }
 }
 
 /* ---------- Product recreations (fixed dark look, like the game) ---------- */
@@ -1285,30 +951,18 @@ export default {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    padding: var(--space-5);
+    padding: var(--space-4);
     border: 1px solid #2e2e2e;
     border-radius: 18px;
     background-color: #1f1f1f;
     font-family: var(--font-nav);
 }
 
-.pp-temp-head,
 .pp-temp-row {
     display: grid;
-    grid-template-columns: 90px 90px 1fr;
+    grid-template-columns: 76px 76px 1fr;
     align-items: center;
-    gap: var(--space-4);
-}
-
-.pp-temp-head {
-    padding: 0 var(--space-4) var(--space-1);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #8a8a8a;
-}
-
-.pp-temp-row {
+    gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
     border-radius: 10px;
     background-color: #121212;
@@ -1366,59 +1020,21 @@ export default {
     gap: var(--space-3);
 }
 
-/* ---------- Testing findings ---------- */
-.pp-findings {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-.pp-finding {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background-color: var(--color-surface);
-
-    p {
-        margin: 0;
-    }
-}
-
-.pp-finding-arrow {
-    color: var(--color-accent);
-}
-
-/* ---------- Brand ---------- */
-.pp-brand {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-6);
-}
-
-.pp-brand-text p {
-    margin: 0;
-}
-
-.pp-logo-diagram {
+/* ---------- 06 logo ---------- */
+.pp-logo {
     padding: var(--space-4);
-    border: 1px solid var(--color-border);
     border-radius: var(--radius);
     background-color: var(--color-surface);
     text-align: center;
 
     svg {
         width: 100%;
-        max-width: 280px;
+        max-width: 260px;
         height: auto;
     }
 }
 
-.pp-logo-lines line {
+.pp-logo-line {
     stroke: var(--color-text-muted);
     stroke-width: 2;
 }
@@ -1442,23 +1058,26 @@ export default {
     font-weight: 600;
 }
 
-/* ---------- Analytics ---------- */
-.pp-status-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+/* ---------- 07 analytics ---------- */
+.pp-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+    list-style: disc;
+    color: var(--color-text);
+
+    li::marker {
+        color: var(--color-accent);
+    }
 }
 
 .pp-status {
-    align-self: flex-start;
     display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
     padding: 2px 10px;
     border: 1px solid var(--color-border);
     border-radius: 999px;
-    font-family: var(--font-heading);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     font-weight: var(--fw-semibold);
     color: var(--color-text-muted);
 }
@@ -1472,7 +1091,7 @@ export default {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    padding: var(--space-5);
+    padding: var(--space-6);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     background-color: var(--color-surface);
@@ -1484,12 +1103,17 @@ export default {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+
+    .pp-title {
+        margin: 0;
+    }
 }
 
-.pp-legend {
+.pp-chart-legend {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
+    margin-bottom: var(--space-2);
     font-size: var(--text-sm);
     color: var(--color-text);
 
@@ -1500,7 +1124,7 @@ export default {
     }
 }
 
-.pp-legend-swatch {
+.pp-swatch {
     width: 12px;
     height: 12px;
     border-radius: 3px;
@@ -1508,7 +1132,7 @@ export default {
 
 .pp-chart-row {
     display: grid;
-    grid-template-columns: 80px 1fr 80px;
+    grid-template-columns: 80px 1fr 96px;
     align-items: center;
     gap: var(--space-3);
 }
@@ -1521,7 +1145,7 @@ export default {
 .pp-chart-bar {
     display: flex;
     gap: 2px;
-    height: 22px;
+    height: 26px;
     border-radius: 6px;
     overflow: hidden;
 }
@@ -1534,7 +1158,7 @@ export default {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     font-weight: var(--fw-semibold);
     color: #fbbf24;
     visibility: hidden;
@@ -1544,26 +1168,20 @@ export default {
     }
 }
 
-/* ---------- Gallery & closing ---------- */
-.pp-gallery {
+/* ---------- 08 reflection ---------- */
+.pp-lessons {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
 
-    .pp-figure {
+    li {
+        padding-top: var(--space-4);
+        border-top: 2px solid var(--color-accent);
+    }
+
+    p {
         margin: 0;
     }
-}
-
-.pp-gallery-wide {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 760px);
-}
-
-.pp-closing {
-    margin-top: var(--space-4) !important;
 }
 
 .pp-cta {
@@ -1572,8 +1190,8 @@ export default {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
+    margin-top: var(--space-4);
     padding: var(--space-5) var(--space-6);
-    border: 1px solid var(--color-border);
     border-radius: var(--radius);
     background-color: var(--color-surface);
 
@@ -1590,80 +1208,90 @@ export default {
 @media (max-width: 1000px) {
     .pp-loop {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        li:nth-child(3n)::after {
+            display: none;
+        }
     }
 
-    .pp-loop-compact {
+    .pp-loop-five {
         grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        li {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        li:nth-child(3n)::after {
+            display: block;
+        }
     }
 
-    .pp-loop-step:nth-child(3n)::after {
-        display: none;
-    }
-
-    .pp-loop-compact .pp-loop-step:nth-child(3n)::after {
-        display: block;
-    }
-
-    .pp-relations {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .pp-status-grid {
+    .pp-finding-steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 800px) {
-    .pp-pair,
     .pp-two-up,
-    .pp-decisions,
-    .pp-signals,
-    .pp-brand,
-    .pp-gallery,
-    .pp-checklist,
-    .pp-annotation-legend,
-    .pp-block > .pp-question-grid {
+    .pp-split,
+    .pp-challenges,
+    .pp-insight,
+    .pp-lessons,
+    .pp-finding-steps {
         grid-template-columns: 1fr;
     }
 
-    .pp-loop,
-    .pp-loop-compact {
-        grid-template-columns: 1fr;
+    .pp-split,
+    .pp-challenges,
+    .pp-lessons {
+        gap: var(--space-5);
+    }
+
+    .pp-insight {
         gap: var(--space-3);
     }
 
-    .pp-loop-step {
-        flex-direction: row;
-        align-items: center;
+    .pp-loop,
+    .pp-loop-five {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+
+        li {
+            flex-direction: row;
+            align-items: center;
+        }
 
         /* Vertical connector on stacked steps */
-        &:not(:last-child)::after {
+        li:not(:last-child)::after,
+        li:nth-child(3n):not(:last-child)::after {
             display: block;
             top: auto;
             right: auto;
             bottom: calc(-1 * var(--space-3));
-            left: calc(var(--space-4) + 13px);
+            left: calc(var(--space-4) + 12px);
             width: 2px;
             height: var(--space-3);
         }
     }
 
-    .pp-status-grid {
+    .pp-example {
         grid-template-columns: 1fr;
+        align-items: stretch;
     }
 
-    .pp-temp-head,
-    .pp-temp-row {
-        grid-template-columns: 70px 70px 1fr;
-        gap: var(--space-3);
-    }
-
-    .pp-finding {
-        grid-template-columns: 1fr;
-    }
-
-    .pp-finding-arrow {
+    .pp-example-arrow {
+        justify-self: center;
+        margin: 0;
         transform: rotate(90deg);
+    }
+
+    .pp-temp-row {
+        grid-template-columns: 64px 64px 1fr;
+    }
+
+    .pp-chart {
+        padding: var(--space-4);
     }
 
     .pp-chart-row {
@@ -1673,10 +1301,10 @@ export default {
     .pp-chart-flag {
         grid-column: 2;
         margin-top: calc(-1 * var(--space-2));
-    }
 
-    .pp-chart-flag:not(.visible) {
-        display: none;
+        &:not(.visible) {
+            display: none;
+        }
     }
 
     .pp-marker {
@@ -1685,14 +1313,9 @@ export default {
         font-size: 0.6875rem;
     }
 
-    .pp-marker-inline {
-        width: 24px;
-        height: 24px;
-    }
-
-    .pp-callout {
-        padding: var(--space-4) var(--space-5);
+    .pp-table td,
+    .pp-table th {
+        padding-right: var(--space-3);
     }
 }
-
 </style>

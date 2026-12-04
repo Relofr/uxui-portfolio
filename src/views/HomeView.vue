@@ -6,8 +6,8 @@
                 <h1 class="display-heading intro-name">Kyle Hatch</h1>
                 <p class="intro-title">UX/UI Product Designer</p>
                 <p class="lead">
-                    4+ years owning end-to-end design for a cloud VoIP and video conferencing platform, including
-                    its admin portal and AI-powered call analytics and transcription.
+                    5+ years in UX/UI design, including four years owning end-to-end design for a cloud VoIP and video conferencing platform, from its
+                    admin portal to AI-powered call analytics and transcription.
                 </p>
                 <p>
                     With 8 years in tech across front-end engineering and API support, I design within real

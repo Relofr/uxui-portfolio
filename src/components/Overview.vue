@@ -1,6 +1,8 @@
 <template>
-    <div class="overview">
+    <!-- data-section lists this block in CaseStudyLayout's section navigation -->
+    <div class="overview" :data-section="navLabel || null">
         <div>
+            <span v-if="label" class="label">{{ label }}</span>
             <h2 v-show="title" class="primary-heading">{{ title }}</h2>
             <p v-show="about" class="lead">{{ about }}</p>
             <p v-show="description">{{ description }}</p>
@@ -51,6 +53,15 @@ export default {
         }
     },
     props: {
+        // Label in the case study section navigation; pass "" to leave it out
+        navLabel: {
+            type: String,
+            default: 'Overview'
+        },
+        // Small label above the title, e.g. "01 — Project overview"
+        label: {
+            type: String
+        },
         title: {
             type: String
         },

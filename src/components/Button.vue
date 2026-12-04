@@ -8,6 +8,8 @@
         <span class="button-text">{{ text }}</span>
         <fa v-if="icon" :icon="icon" :size="size" :class="animate"></fa>
         <fa v-if="iconFab" :icon="['fab', iconFab]" :size="sizeFab"></fa>
+        <!-- Custom icon, e.g. a project logo SVG -->
+        <slot name="icon" />
     </button>
 
 </template>
