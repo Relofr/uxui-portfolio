@@ -5,6 +5,8 @@
             <p v-show="about" class="lead">{{ about }}</p>
             <p v-show="description">{{ description }}</p>
             <p v-show="descriptionTwo">{{ descriptionTwo }}</p>
+            <!-- Optional actions next to the title and description, e.g. <ProjectLinks> -->
+            <slot />
         </div>
         <div v-if="problem || solution || outcome" class="summary">
             <div v-if="problem" class="summary-item">

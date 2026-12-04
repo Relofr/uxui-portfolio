@@ -8,7 +8,9 @@
             tools="Figma, Miro, Adobe CC, Github, Netlify, VSC, Trello"
             problem="As young gamers look to start making money doing what they love they are faced with the difficult task of navigating tournaments. There are hidden fees, large skill gaps and limited prize pools that cause stress and confusion for young gamers."
             solution="Create an easy-to-use tournament website for all types of gamers"
-            outcome="Taken from research to user-tested, high-fidelity designs, then built and hosted as a responsive site that works on mobile, tablet, and desktop." />
+            outcome="Taken from research to user-tested, high-fidelity designs, then built and hosted as a responsive site that works on mobile, tablet, and desktop.">
+            <ProjectLinks :links="links" />
+        </Overview>
 
         <SectionBreak title="User Research" icon="book" />
 
@@ -54,13 +56,10 @@
             contentOne="Before we went into high-fidelity, we wanted to test our app with our users to make sure the flow and design made sense. Our tests found that navigating throughout the app was pretty straightforward, so we focused our user testing on refining the tournament cards, this included the design of the cards, placement of buttons, and what information was most important to keep included on the cards." />
         <Section isColumn showImage :src2="esportsAB2" sectionTitle="" contentOne="We also focused on refining our nav and drop-down menus. We wanted to further simplify the process of finding games and tournaments.
 The Leaderboards section was added to give gamers more reasons to use our services and compete" />
-        <Section showDot links showImage isColumn :src2="esportsHifi" sectionTitle="High-Fidelity"
+        <Section showDot showImage isColumn :src2="esportsHifi" sectionTitle="High-Fidelity"
             contentOne="High-fidelity designs showing our homepage, current tournaments page, and the light/dark mode along with the mobile version of the app"
             contentTwo="I also built out this design in code, and hosted it online. While programming this website I kept Responsive Web Design in mind, so it's accessible on mobile, tablet, and desktop"
-            contentThree="I wanted to keep the user base in mind when it came to deciding our color theme. Because the majority of gamers use dark theme on everything, I decided to keep that as the default, but still have vibrant colors that pop to evoke feelings of energy and excitement when hosting/joining a tournament"
-            linkOne="https://github.com/Relofr/esports-vite" linkOneText="Github" iconFab="github"
-            linkTwo="https://zesty-sunburst-7adc10.netlify.app/" linkTwoText="MegaBattles" icon2="up-right-from-square"
-            sizeFab="lg" size2="lg" />
+            contentThree="I wanted to keep the user base in mind when it came to deciding our color theme. Because the majority of gamers use dark theme on everything, I decided to keep that as the default, but still have vibrant colors that pop to evoke feelings of energy and excitement when hosting/joining a tournament" />
         <!-- <Section showImage isColumn :src2="esportsAllDevices" sectionTitle="" contentOne="" /> -->
 
         <div class="even-columns centered">
@@ -86,6 +85,7 @@ The Leaderboards section was added to give gamers more reasons to use our servic
 import Section from '../components/Section.vue';
 import SectionBreak from '../components/SectionBreak.vue';
 import Overview from '../components/Overview.vue';
+import ProjectLinks from '../components/ProjectLinks.vue';
 
 import userInsight from '../assets/images/esports/esports-userinsight.webp'
 import userFlow from '../assets/images/esports/esports-userflow.webp'
@@ -106,12 +106,17 @@ import journeyMap from '../assets/images/esports/journey-map.webp';
 
 export default {
     data() {
-        return {}
+        return {
+            links: [
+                { href: 'https://zesty-sunburst-7adc10.netlify.app/', label: 'View MegaBattles', icon: 'up-right-from-square', primary: true },
+                { href: 'https://github.com/Relofr/esports-vite', label: 'GitHub', iconFab: 'github' }
+            ]
+        }
     },
     setup: () => {
         return { heroEsports, featureBrainstorm, featurePrio, journeyMap, esportsData, esportsSurvey, userInsight, esportsPersona, userFlow, esportsLowfi, esportsHifi, esportsAB, esportsAB2, esportsGif, esportsAllDevices, esportsMacbook };
     },
-    components: { Section, SectionBreak, Overview }
+    components: { Section, SectionBreak, Overview, ProjectLinks }
 }
 </script>
 

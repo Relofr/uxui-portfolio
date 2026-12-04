@@ -9,6 +9,7 @@ import DailyUiView from './views/DailyUiView.vue';
 import EsportsView from './views/EsportsView.vue';
 import DotaView from './views/DotaView.vue';
 import AlianzaView from './views/AlianzaView.vue';
+import PinpointView from './views/PinpointView.vue';
 import { waitForPageEnter } from './pageTransition';
 
 const routes = [
@@ -42,6 +43,11 @@ const routes = [
 		path: '/alianza',
 		name: 'alianza',
 		component: AlianzaView
+	},
+	{
+		path: '/pinpoint',
+		name: 'pinpoint',
+		component: PinpointView
 	},
 	{
 		path: '/dota-analytics',

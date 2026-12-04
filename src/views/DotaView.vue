@@ -9,7 +9,9 @@
             tools="Vue 3, Claude Code, Stratz GraphQL API, OpenDota REST API, Cloudflare Workers, AWS Polly"
             problem="A Dota 2 match produces a huge amount of data: damage, gold, experience, kills and events for ten players, minute by minute. Raw, it's hard to read, and it's easy to misread when data is missing or incomplete."
             solution="A focused analytics view that highlights what decided the match, especially the laning phase, with clear charts, side-by-side comparisons, and honest empty and partial-data states."
-            outcome="Shipped and live at dotalore.com, with an automatic fallback between two match data APIs so the tool keeps working if one source is unavailable." />
+            outcome="Shipped and live at dotalore.com, with an automatic fallback between two match data APIs so the tool keeps working if one source is unavailable.">
+            <ProjectLinks :links="links" />
+        </Overview>
 
         <SectionBreak title="Match Scout" icon="chart-line" />
 
@@ -35,12 +37,10 @@
 
         <SectionBreak title="Engineering" icon="wrench" />
 
-        <Section showDot links sectionTitle="Under the hood"
+        <Section showDot sectionTitle="Under the hood"
             contentOne="Integrated the Stratz GraphQL and OpenDota REST APIs with an automatic fallback, so the tool keeps working if one source is unavailable."
             contentTwo="Browser caching keeps repeat lookups fast and reduces API calls."
-            contentThree="A serverless text-to-speech feature, built with Cloudflare Workers and AWS Polly."
-            linkOne="https://dotalore.com" linkOneText="dotalore.com" icon="up-right-from-square" size="lg"
-            linkTwo="https://www.dotalore.com/scout/laning/9063477463" linkTwoText="Example match analysis" icon2="chart-line" size2="lg" />
+            contentThree="A serverless text-to-speech feature, built with Cloudflare Workers and AWS Polly." />
     </div>
 </template>
 
@@ -48,6 +48,7 @@
 import Section from '../components/Section.vue';
 import SectionBreak from '../components/SectionBreak.vue';
 import Overview from '../components/Overview.vue';
+import ProjectLinks from '../components/ProjectLinks.vue';
 import heroDota from '../assets/images/dota/hero-dota.webp';
 import loreHome from '../assets/images/dota/lore-home.webp';
 import laneBreakdown from '../assets/images/dota/lane-breakdown.webp';
@@ -58,6 +59,14 @@ export default {
     setup: () => {
         return { heroDota, loreHome, laneBreakdown, heroesGrid, heroDetail };
     },
-    components: { Section, SectionBreak, Overview }
+    data() {
+        return {
+            links: [
+                { href: 'https://dotalore.com', label: 'Visit dotalore.com', icon: 'up-right-from-square', primary: true },
+                { href: 'https://www.dotalore.com/scout/laning/9063477463', label: 'Example match analysis', icon: 'chart-line' }
+            ]
+        }
+    },
+    components: { Section, SectionBreak, Overview, ProjectLinks }
 }
 </script>

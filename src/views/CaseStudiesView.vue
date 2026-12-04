@@ -23,6 +23,10 @@
             </div>
 
             <div class="box featured">
+                <Card title="Pinpoint" text="Product design, content design &amp; front-end · Solo · Live daily word game" :src="heroPinpoint" route="pinpoint" button buttonText="Read case study" icon="location-crosshairs" :alt="`pinpoint word game with unlocked clues and temperature-sorted guesses`"/>
+            </div>
+
+            <div class="box featured">
                 <Card title="Dota Lore + Match Scout" text="Product design &amp; front-end · Solo · Live at dotalore.com" :src="heroDota" route="dota-analytics" button buttonText="Read case study" icon="chart-line" :alt="`match scout summary screen`"/>
             </div>
 
@@ -63,13 +67,14 @@ import heroDailyUI from '../assets/images/dailyui/hero-dailyui.webp';
 import heroUSDA from '../assets/images/usda/hero-usda.webp';
 import heroTA from '../assets/images/tracyaviary/hero-ta.webp';
 import heroDota from '../assets/images/dota/hero-dota.webp';
+import heroPinpoint from '../assets/images/pinpoint/hero-pinpoint.webp';
 import heroEsports from '../assets/images/esports/esports-hero.webp';
 import reclaimHero from '../assets/images/reclaim/hero-reclaim.webp';
 import portfolioHero from '../assets/images/portfolio/hero-portfolio.webp';
 
 export default {
     setup: () => {
-        return { heroDota, heroDailyUI, heroUSDA, heroTA, heroEsports, reclaimHero, portfolioHero };
+        return { heroDota, heroPinpoint, heroDailyUI, heroUSDA, heroTA, heroEsports, reclaimHero, portfolioHero };
     },
     data() {
         return {
