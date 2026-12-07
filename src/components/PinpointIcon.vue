@@ -1,6 +1,6 @@
-<!-- The Pinpoint logo: six clue points joined to a central answer.
-     Copied from the Pinpoint game (fingerprint/public/favicon.svg), the heavier-line version
-     drawn to stay legible at icon size. Uses currentColor, so it takes the text colour.
+<!-- The Inkling logo: six clue points joined to a central answer.
+     Copied from the Inkling game (fingerprint/public/favicon.svg), the heavier-line version
+     drawn to stay legible at icon size, in the brand purple.
      Decorative: always aria-hidden. -->
 <template>
     <svg class="pinpoint-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="currentColor">
@@ -21,5 +21,6 @@
     flex-shrink: 0;
     width: 1.5em;
     height: 1.5em;
+    color: #8b5cf6;
 }
 </style>

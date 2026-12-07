@@ -1,14 +1,14 @@
 <template>
     <CaseStudyLayout>
         <div class="page-spacer pinpoint">
-            <Section sectionTitle="Pinpoint: A Word Game About Meaning" :src="heroPinpoint"
-                alt="pinpoint game with three unlocked clues and two guesses sorted by temperature, Legumes hot and Protein cool" />
+            <Section sectionTitle="Inkling: A Word Game About Meaning" :src="heroPinpoint"
+                alt="Inkling game with three unlocked clues and two guesses sorted by temperature, Legumes hot and Protein cool" />
 
             <!-- 01 Project overview -->
             <section id="overview" class="pp-section pp-section-first" data-section="Overview">
                 <span class="label">01 — Project overview</span>
                 <Overview title="Six clues, one hidden word" navLabel=""
-                    about="Pinpoint is a daily game where you find a hidden word from up to six clues. Every wrong guess unlocks another clue and tells you how close you were, by meaning rather than letters."
+                    about="Inkling is a daily game where you find a hidden word from up to six clues. Every wrong guess unlocks another clue and tells you how close you were, by meaning rather than letters."
                     description="I designed and built it solo: concept, content design, interaction and visual design, user testing, development, and the analytics I use to improve it after launch. It's live as a daily game with a 1,000-puzzle preview collection in light and dark themes."
                     role="Product Designer & Developer" team="Kyle Hatch (solo)"
                     tools="ConceptNet, Datamuse, Google Analytics">
@@ -36,11 +36,8 @@
                 </ol>
 
                 <figure class="pp-figure">
-                    <ol class="pp-loop">
-                        <li v-for="(step, index) in loop" :key="step">
-                            <span class="pp-loop-number">{{ index + 1 }}</span>{{ step }}
-                        </li>
-                    </ol>
+                    <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="diagramLoop"
+                        alt="core loop for the answer piano: the clue Performing music, the guess Music, Often has pedals, Keyboard, Wooden case, Elephant, then Contains strings. Wrong guesses build understanding, show how close you are, and turn exploration into progress">
                     <figcaption class="pp-caption">
                         The core loop. Clues add new information; temperature feedback tests what the player already believes.
                     </figcaption>
@@ -53,7 +50,7 @@
                     <span class="label">03 — Research &amp; user testing</span>
                     <h2 class="primary-heading">Where the game meets human intuition</h2>
                     <p class="lead">
-                        I tested Pinpoint with players throughout development, focusing on the moments where the game
+                        I tested Inkling with players throughout development, focusing on the moments where the game
                         might not match <strong>how people naturally think about words.</strong>
                     </p>
                 </header>
@@ -132,6 +129,14 @@
                 </table>
 
                 <figure class="pp-figure pp-figure-feature">
+                    <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="diagramGeneration"
+                        alt="clue generation for the word piano in four steps: find related concepts, build candidate clues, filter and validate, then create a balanced set">
+                    <figcaption class="pp-caption">
+                        From one word to a set of clues. Illustrative example.
+                    </figcaption>
+                </figure>
+
+                <figure class="pp-figure pp-figure-feature">
                     <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="chartDuck"
                         alt="grouped bar chart comparing quality and validation scores for duck associations; dismissed has the highest quality score but a low validation score">
                     <figcaption class="pp-insight">
@@ -152,6 +157,14 @@
                     <strong>clue quality wins over variety.</strong> I also separated answer discovery from clue
                     availability, so familiar words stayed eligible even when the data about them was thin.
                 </p>
+
+                <figure class="pp-figure pp-figure-medium">
+                    <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="diagramRelationships"
+                        alt="diagram of words connected to a central Inkling mark: piano, keyboard, instrument, keys, music, concert, elephant, animal, sound and trunk">
+                    <figcaption class="pp-caption">
+                        Words connect to each other in many ways; a good clue uses a connection players recognize. Illustrative example.
+                    </figcaption>
+                </figure>
 
                 <div class="pp-two-up">
                     <figure class="pp-figure">
@@ -182,7 +195,7 @@
                     </figcaption>
                 </figure>
 
-                <p class="pp-note">These four charts are content-generation statistics, not player data.</p>
+                <p class="pp-note">The four bar charts are content-generation statistics, not player data.</p>
             </section>
 
             <!-- 05 Interaction design -->
@@ -218,7 +231,7 @@
                     <figure class="pp-figure">
                         <div class="pp-annotated">
                             <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameInitial"
-                                alt="pinpoint start state with one unlocked clue, Transparent, five locked clues, six attempt dots, and a guess field">
+                                alt="Inkling start state with one unlocked clue, Transparent, five locked clues, six attempt dots, and a guess field">
                             <span v-for="marker in annotations" :key="marker.n" class="pp-marker" aria-hidden="true"
                                 :style="{ left: marker.x + '%', top: marker.y + '%' }">{{ marker.n }}</span>
                         </div>
@@ -304,7 +317,7 @@
                         </p>
                         <p>
                             A serif wordmark gives the brand character; a clean sans-serif keeps the interface easy to read.
-                            Daily games like Fermi inspired the restraint, adapted to Pinpoint's clue grid and ranked guesses.
+                            Daily games like Fermi inspired the restraint, adapted to Inkling's clue grid and ranked guesses.
                         </p>
                     </div>
                     <figure class="pp-figure pp-logo">
@@ -324,7 +337,7 @@
 
                 <figure class="pp-figure pp-figure-medium">
                     <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameLight"
-                        alt="pinpoint in light mode with one unlocked clue, Party Decoration">
+                        alt="Inkling in light mode with one unlocked clue, Party Decoration">
                     <figcaption class="pp-caption">The light theme, with the same layout and states as the dark theme above.</figcaption>
                 </figure>
 
@@ -335,24 +348,24 @@
                 </p>
 
                 <p>
-                    There's no tutorial: the game opens on the first clue. <strong>Help and the ending are designed to be
-                    just as light.</strong>
+                    There's no tutorial to sit through: How to Play opens once, on a first visit. <strong>Help and the ending
+                    are designed to be just as light.</strong>
                 </p>
                 <div class="pp-two-up">
                     <figure class="pp-figure">
                         <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="howToPlay"
                             alt="how to play dialog explaining the objective and the hot, warm, cool, and cold temperature guide">
                         <figcaption class="pp-caption">
-                            <strong>How to Play</strong> explains the goal and temperature guide when a player asks, and
-                            stays out of the way when they don't.
+                            <strong>How to Play</strong> explains the goal and temperature guide on a first visit and whenever a
+                            player asks.
                         </figcaption>
                     </figure>
                     <figure class="pp-figure">
                         <img data-zoomable tabindex="0" loading="lazy" decoding="async" :src="gameSolved"
-                            alt="solved screen showing the answer Water, a score of 2 out of 6, a shareable result, and copy result and next puzzle buttons">
+                            alt="solved screen showing the answer Sea, a score of 1 out of 6, a chart of how everyone did, and play endless, view puzzle and copy result buttons">
                         <figcaption class="pp-caption">
-                            <strong>Completion</strong> shows the answer, the score, and a spoiler-free result to share,
-                            with Next Puzzle as the clear next step.
+                            <strong>Completion</strong> shows the answer, the score, and how everyone did, with Play Endless
+                            as the clear next step and a spoiler-free result to copy.
                         </figcaption>
                     </figure>
                 </div>
@@ -435,7 +448,7 @@
             <section id="reflection" class="pp-section" data-section="Reflection">
                 <header class="pp-head">
                     <span class="label">08 — Reflection &amp; next steps</span>
-                    <h2 class="primary-heading">What Pinpoint taught me</h2>
+                    <h2 class="primary-heading">What Inkling taught me</h2>
                 </header>
 
                 <ul class="pp-lessons">
@@ -446,7 +459,7 @@
                 </ul>
 
                 <p>
-                    I don't think of Pinpoint as finished. Every puzzle played tells me something new about what makes a clue
+                    I don't think of Inkling as finished. Every puzzle played tells me something new about what makes a clue
                     useful, and that's what I design from next.
                 </p>
 
@@ -469,6 +482,9 @@ import gameInitial from '../assets/images/pinpoint/game-initial.webp';
 import gameSolved from '../assets/images/pinpoint/game-solved.webp';
 import gameLight from '../assets/images/pinpoint/game-light.webp';
 import howToPlay from '../assets/images/pinpoint/how-to-play.webp';
+import diagramLoop from '../assets/images/pinpoint/diagram-core-loop.webp';
+import diagramGeneration from '../assets/images/pinpoint/diagram-clue-generation.webp';
+import diagramRelationships from '../assets/images/pinpoint/diagram-semantic-relationships.webp';
 import chartDatamuse from '../assets/images/pinpoint/chart-datamuse-filtering.webp';
 import chartDuck from '../assets/images/pinpoint/chart-duck-validation.webp';
 import chartEditorial from '../assets/images/pinpoint/chart-editorial-review.webp';
@@ -493,26 +509,19 @@ export default {
     setup() {
         return {
             heroPinpoint, gameInitial, gameSolved, gameLight, howToPlay,
-            chartDatamuse, chartDuck, chartEditorial, chartConceptNet
+            chartDatamuse, chartDuck, chartEditorial, chartConceptNet,
+            diagramLoop, diagramGeneration, diagramRelationships
         };
     },
     data() {
         return {
             links: [
-                { href: 'https://pinpoint-gg.netlify.app/', label: 'Play Pinpoint', icon: 'play', primary: true }
+                { href: 'https://pinpoint-gg.netlify.app/', label: 'Play Inkling', icon: 'play', primary: true }
             ],
             challenges: [
                 { title: 'Make incomplete information actionable', text: 'One clue isn’t much to go on. Players need enough direction to make a real first guess, not a random one.' },
                 { title: 'Make incorrect guesses productive', text: 'A wrong guess should teach the player something, not just cost an attempt.' },
                 { title: 'Keep every puzzle approachable', text: 'Hundreds of daily puzzles need to feel consistently fair, whichever day you play.' }
-            ],
-            loop: [
-                'See a clue',
-                'Make a guess',
-                'Measure how related it is',
-                'Show temperature feedback',
-                'Unlock the next clue',
-                'Repeat until solved or six attempts'
             ],
             // TODO(Kyle): fill in `finding` with real evidence from your testing sessions.
             // A topic with a finding renders as an Observation → Friction → Decision → Outcome card;
@@ -530,20 +539,20 @@ export default {
                 { before: 'Related, but unfamiliar', after: 'Recognizable, everyday concepts' },
                 { before: 'From another meaning of the word', after: 'One consistent meaning of the answer' },
                 { before: 'Redundant with other clues', after: 'Six clues that each add something new' },
-                { before: 'Unnatural or wordy', after: 'Natural phrasing, 29 characters max' },
+                { before: 'Unnatural or wordy', after: 'Natural phrasing, 30 characters max' },
                 { before: 'Gives the answer away', after: 'No answer leakage' },
                 { before: 'Uneven difficulty', after: 'Each clue more useful than the last' }
             ],
             // Marker positions are percentages of the start-state screenshot
             annotations: [
-                { n: 1, x: 10, y: 33.5, text: 'Unlocked clues stay in view for the whole puzzle.' },
-                { n: 2, x: 54, y: 33.5, text: 'Locked clues keep their size and a familiar lock icon, so the grid never shifts.' },
-                { n: 3, x: 40.5, y: 70, text: 'Attempt dots show how many guesses remain.' }
+                { n: 1, x: 10, y: 35, text: 'Unlocked clues stay in view for the whole puzzle.' },
+                { n: 2, x: 54.5, y: 35, text: 'Locked clues keep their size and a familiar lock icon, so the grid never shifts.' },
+                { n: 3, x: 40.5, y: 67.5, text: 'Attempt dots show how many guesses remain.' }
             ],
             temperatures: TEMPERATURES,
             guessLists: [
                 { label: 'Chronological', chosen: false, guesses: GUESSES },
-                { label: 'Sorted by temperature (Pinpoint)', chosen: true, guesses: [...GUESSES].sort((a, b) => b.level.dots - a.level.dots) }
+                { label: 'Sorted by temperature (Inkling)', chosen: true, guesses: [...GUESSES].sort((a, b) => b.level.dots - a.level.dots) }
             ],
             logoNodes: [
                 { label: '1', x: 120, y: 22, labelOffset: -12 },
@@ -573,7 +582,7 @@ export default {
             lessons: [
                 { title: 'Content is part of the experience', text: 'The clues are the interface. Their quality, more than any layout decision, decided whether a puzzle felt fair.' },
                 { title: 'Valid isn’t the same as intuitive', text: 'A clue can be technically correct and still fail the person reading it. Data finds candidates; judgment and testing pick the good ones.' },
-                { title: 'Design continues after launch', text: 'Testing, observation, and iteration are how Pinpoint keeps getting better, one puzzle at a time.' }
+                { title: 'Design continues after launch', text: 'Testing, observation, and iteration are how Inkling keeps getting better, one puzzle at a time.' }
             ]
         }
     },
@@ -655,7 +664,7 @@ strong {
 }
 
 .pp-label-good {
-    color: #4ade80;
+    color: #a78bfa;
 }
 
 .pp-note {
@@ -886,9 +895,9 @@ strong {
 .pp-clue {
     margin: var(--space-1) 0 0;
     padding: var(--space-3) var(--space-4);
-    border-radius: 10px;
-    background-color: #22c55e;
-    color: #0a0a0a;
+    border-radius: 20px;
+    background-color: #8b5cf6;
+    color: #000;
     font-family: var(--font-nav);
     font-size: var(--text-base);
     font-weight: 500;
@@ -1044,7 +1053,7 @@ strong {
 }
 
 .pp-logo-center {
-    fill: #22c55e;
+    fill: #8b5cf6;
 }
 
 .pp-logo-label {
@@ -1054,7 +1063,7 @@ strong {
 }
 
 .pp-logo-label-center {
-    fill: #4ade80;
+    fill: #a78bfa;
     font-weight: 600;
 }
 
@@ -1083,8 +1092,8 @@ strong {
 }
 
 .pp-status-live {
-    border-color: rgba(34, 197, 94, 0.45);
-    color: #4ade80;
+    border-color: rgba(139, 92, 246, 0.45);
+    color: #a78bfa;
 }
 
 .pp-chart {

@@ -24,7 +24,7 @@
             </div>
 
             <div class="box featured">
-                <Card title="Pinpoint" text="Product design, content design &amp; front-end · Solo · Live daily word game" :src="heroPinpoint" route="pinpoint" :tags="['Interaction design','Content design','User testing','Product analytics']" button buttonText="Read case study" :alt="`pinpoint word game with unlocked clues and temperature-sorted guesses`">
+                <Card title="Inkling" text="Product design, content design &amp; front-end · Solo · Live daily word game" :src="heroPinpoint" route="inkling" :tags="['Interaction design','Content design','User testing','Product analytics']" button buttonText="Read case study" :alt="`Inkling word game with unlocked clues and temperature-sorted guesses`">
                     <template #icon><PinpointIcon /></template>
                 </Card>
             </div>

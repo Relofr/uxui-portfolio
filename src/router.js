@@ -48,10 +48,15 @@ const routes = [
 		meta: { breadcrumb: 'Alianza' }
 	},
 	{
-		path: '/pinpoint',
-		name: 'pinpoint',
+		path: '/inkling',
+		name: 'inkling',
 		component: PinpointView,
-		meta: { breadcrumb: 'Pinpoint' }
+		meta: { breadcrumb: 'Inkling' }
+	},
+	// The case study's old address, kept so shared links still work
+	{
+		path: '/pinpoint',
+		redirect: to => ({ path: '/inkling', hash: to.hash })
 	},
 	{
 		path: '/dota-analytics',
@@ -86,7 +91,7 @@ const router = createRouter({
         if (to.path === from.path) return false;
         await waitForPageEnter();
         if (savedPosition) return savedPosition;
-        // Links to a case study section (/pinpoint#analytics) land below the sticky header
+        // Links to a case study section (/inkling#analytics) land below the sticky header
         const target = to.hash && document.getElementById(decodeURIComponent(to.hash.slice(1)));
         if (target) {
             return { el: target, top: parseFloat(getComputedStyle(target).scrollMarginTop) || 0 };
