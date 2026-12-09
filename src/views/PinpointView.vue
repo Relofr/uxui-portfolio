@@ -516,7 +516,7 @@ export default {
     data() {
         return {
             links: [
-                { href: 'https://pinpoint-gg.netlify.app/', label: 'Play Inkling', icon: 'play', primary: true }
+                { href: 'https://inkling.gg/', label: 'Play Inkling', icon: 'play', primary: true }
             ],
             challenges: [
                 { title: 'Make incomplete information actionable', text: 'One clue isn’t much to go on. Players need enough direction to make a real first guess, not a random one.' },
